@@ -6,7 +6,7 @@ import { terrainHeightAt } from '../terrain/terrainProfile'
 import { playerConfig } from './gameplayPhysics'
 
 const clearance = playerConfig.radius
-const smallObstacles = [...arrivalLanterns, ...plazaSignposts.map(({ at }) => at), campus.spawn.guide]
+const smallObstacles = [...arrivalLanterns, ...plazaSignposts.map(({ at }) => at), campus.spawn.guide, campus.spawn.mentor]
 
 export function walkableHeight(x: number, z: number): number | undefined {
   if (Math.abs(x) > campus.dimensions.width / 2 - clearance ||

@@ -36,6 +36,8 @@ COLLECTIONS = [
     "reverse_classroom_sessions",
     "reverse_classroom_kb",
     "reverse_classroom_profiles",
+    "mentor_conversations",
+    "mentor_roadmaps",
 ]
 
 
@@ -237,6 +239,8 @@ class DatabaseManager:
             ("reverse_classroom_kb", "id", {"unique": True}),
             ("reverse_classroom_kb", [("subject", 1), ("topic", 1)], {}),
             ("reverse_classroom_profiles", "student_id", {"unique": True}),
+            ("mentor_conversations", "user_id", {"unique": True}),
+            ("mentor_roadmaps", "user_id", {"unique": True}),
         ]
         for coll, keys, opts in index_specs:
             try:

@@ -1,14 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import {
   isDashboardRoute,
+  isLandingRoute,
   mapBackendRouteToCampus,
   parseCampusRoute,
   parseDashboardTab,
 } from '../../src/features/edu/campusRouter'
 
 describe('campusRouter', () => {
-  it('identifies dashboard routes vs virtual campus routes', () => {
-    expect(isDashboardRoute('/')).toBe(true)
+  it('identifies landing, dashboard, and virtual campus routes', () => {
+    expect(isLandingRoute('/')).toBe(true)
+    expect(isDashboardRoute('/')).toBe(false)
     expect(isDashboardRoute('/dashboard')).toBe(true)
     expect(isDashboardRoute('/analytics')).toBe(true)
     expect(isDashboardRoute('/reports')).toBe(true)
@@ -16,7 +18,7 @@ describe('campusRouter', () => {
     expect(isDashboardRoute('/labs')).toBe(false)
     expect(parseDashboardTab('/analytics')).toBe('analytics')
     expect(parseDashboardTab('/reports')).toBe('reports')
-    expect(parseDashboardTab('/')).toBe('all')
+    expect(parseDashboardTab('/dashboard')).toBe('all')
   })
 
   it('maps backend continue-learning routes to campus routes', () => {

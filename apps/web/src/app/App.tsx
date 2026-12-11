@@ -12,10 +12,11 @@ import { useReducedMotion } from '../world/config/useReducedMotion'
 import { RenderBoundary } from './RenderBoundary'
 import { GameplaySettings } from '../ui/hud/GameplaySettings'
 import { defaultLook, readLook, requestViewLock, saveLook, unlockView, type LookSettings } from '../world/player/lookInput'
-import { isDashboardRoute } from '../features/edu/campusRouter'
+import { isDashboardRoute, isLandingRoute } from '../features/edu/campusRouter'
 
 const WorldViewport = lazy(() => import('../world/scene/WorldViewport'))
 const StudentDashboard = lazy(() => import('../features/edu/components/StudentDashboard'))
+const LandingPage = lazy(() => import('../features/landing/LandingPage'))
 
 function ViewportError({ onRetry, message }: { onRetry: () => void; message: string }) {
   return (
@@ -53,7 +54,7 @@ function Viewport({ onRetry }: { onRetry: () => void }) {
   useEffect(() => { useCampusStore.setState({ objective }) }, [objective])
   const onInteractKey = useEffectEvent((event: KeyboardEvent) => {
     if (status !== 'ready' || event.repeat || activity || loading ||
-      (event.target instanceof HTMLElement && event.target.closest('button, select, input, textarea, dialog, [contenteditable]'))) return
+      (event.target instanceof HTMLElement && event.target.closest('select, input, textarea, dialog, [contenteditable]'))) return
     const key = event.key.toLowerCase()
     if (key === 'escape' && panel) { closePanel(); return }
     if (key === 'm') { unlockView(); setPanel(panel === 'map' ? null : 'map'); return }
@@ -100,6 +101,10 @@ function Viewport({ onRetry }: { onRetry: () => void }) {
                   const [x, y, z] = campus.spawn.guide
                   game.start([x - 1.3, y, z + 0.8])
                 }
+                else if (choice === 'mentor') {
+                  const [x, y, z] = campus.spawn.mentor
+                  game.start([x + 1.5, y, z + 1.1])
+                }
                 else if (choice === 'plaza') game.start([0, 0, 7])
                 else if (choice === 'west-bridge') game.start(campus.pathNodes['west-south'])
                 else if (choice === 'east-bridge') game.start(campus.pathNodes['east-south'])
@@ -109,13 +114,17 @@ function Viewport({ onRetry }: { onRetry: () => void }) {
                 }
               }}>
                 <option value="" disabled>Choose destination</option>
-                <option value="guide">Hikari · South Gate</option><option value="plaza">Knowledge Plaza</option>
+                <option value="guide">Hikari · South Gate</option>
+                <option value="mentor">Astra · AI Mentor</option>
+                <option value="plaza">Knowledge Plaza</option>
                 <option value="west-bridge">West bridge approach</option><option value="east-bridge">East bridge approach</option>
                 {campus.districts.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
               </select></label>
             </> : <>
               <button type="button" onClick={() => game.start(roomStation)}>Go to station</button>
               <button type="button" onClick={() => game.start(roomExit)}>Go to exit</button>
+              <button type="button" onClick={() => game.exitRoom(false)}>Exit to campus</button>
+              <button type="button" onClick={() => game.exitRoom(true)}>Return to spawn</button>
             </>}
             {action && <button type="button" className="action-button" onClick={() => { game.interact(); focus.current?.focus() }}>
               {action.label} <kbd>E</kbd>
@@ -166,6 +175,14 @@ export default function App() {
       window.removeEventListener('codyssey:route', syncRoute)
     }
   }, [])
+
+  if (isLandingRoute(pathname)) {
+    return (
+      <Suspense fallback={<div className="viewport-message" role="status">Loading CODYSSEY…</div>}>
+        <LandingPage />
+      </Suspense>
+    )
+  }
 
   if (isDashboardRoute(pathname)) {
     return (

@@ -48,7 +48,7 @@ export interface LandscapeZone {
 export interface CampusConfig {
   dimensions: { width: number; depth: number }
   groundY: number
-  spawn: { position: Point3; rotationY: number; assetId: AssetId; guide: Point3 }
+  spawn: { position: Point3; rotationY: number; assetId: AssetId; guide: Point3; mentor: Point3 }
   gate: { position: Point3; opening: number; height: number; courtyard: LandscapeZone; assetId: AssetId }
   plaza: { position: Point3; radius: number; coreRadius: number; rise: number; coreAssetId: AssetId }
   river: { centerZ: number; waterY: number; floorY: number; halfWidth: number; bankRun: number }

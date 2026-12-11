@@ -15,6 +15,7 @@ from app.api.v1.routers.devlabs import router as devlabs_router
 from app.api.v1.routers.debugging import router as debugging_router
 from app.api.v1.routers.projects import router as projects_router
 from app.api.v1.routers.reverse_classroom import router as reverse_classroom_router
+from app.api.v1.routers.mentor import router as mentor_router
 
 api_router = APIRouter()
 api_router.include_router(auth_router)
@@ -29,3 +30,4 @@ api_router.include_router(execution_router)
 api_router.include_router(progress_router)
 api_router.include_router(leaderboard_router)
 api_router.include_router(reverse_classroom_router)
+api_router.include_router(mentor_router)

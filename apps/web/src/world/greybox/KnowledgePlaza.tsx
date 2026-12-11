@@ -44,6 +44,7 @@ export function KnowledgePlaza({ textureQuality }: { textureQuality: TextureQual
           <Block size={[0.22, 0.5, 0.6]} at={[1.08, 0.25, 0]} color={blockout.stoneEdge} />
         </group>
       ))}
+      <WayfindingLabel at={[campus.spawn.mentor[0], 2.0, campus.spawn.mentor[2]]} name="Astra · AI Mentor" accent="#38bdf8" width={6} />
     </group>
   )
 }

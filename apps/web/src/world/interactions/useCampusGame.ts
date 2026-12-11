@@ -152,18 +152,24 @@ export function useCampusGame(focus: RefObject<HTMLDivElement | null>) {
     }
   }
 
+  const exitRoom = useCallback((toSpawn = false) => {
+    const returnPos = toSpawn ? campus.spawn.position : (exterior.current || campus.spawn.position)
+    setScene('campus')
+    setActivity(undefined)
+    setDirectActivity(false)
+    setAction(undefined)
+    position.current = returnPos
+    setWalk({ start: returnPos, attempt: ++serial.current, arrival: false })
+    writeSavedState({ scene: 'campus', position: returnPos, exterior: returnPos })
+    navigateCampusUrl('/campus')
+    focus.current?.focus()
+  }, [focus])
+
   function interact() {
     if (!action || transition.current || activity) return
     if (action.id === 'entry') void enter(action.district)
     if (action.id === 'exit') {
-      setScene('campus')
-      const returnPos = exterior.current
-      position.current = returnPos
-      setAction(undefined)
-      setWalk({ start: returnPos, attempt: ++serial.current, arrival: false })
-      writeSavedState({ scene: 'campus', position: returnPos, exterior: returnPos })
-      navigateCampusUrl('/')
-      focus.current?.focus()
+      exitRoom(false)
     }
     if (action.id === 'talk') {
       setDirectActivity(false)
@@ -176,12 +182,12 @@ export function useCampusGame(focus: RefObject<HTMLDivElement | null>) {
   function closeActivity() {
     setActivity(undefined)
     setDirectActivity(false)
-    navigateCampusUrl(scene === 'campus' ? '/' : `/district/${scene}`)
+    navigateCampusUrl(scene === 'campus' ? '/campus' : `/district/${scene}`)
     focus.current?.focus()
   }
 
   return { walk, scene, action, activity, directActivity, loading, error, progress,
-    start, onPosition, interact, closeActivity, inspect: () => {
+    start, onPosition, interact, exitRoom, closeActivity, inspect: () => {
       setWalk(null)
       useCampusStore.setState({ mapPlayer: null })
     } }
