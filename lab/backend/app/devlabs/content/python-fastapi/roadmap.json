@@ -1,0 +1,182 @@
+[
+  {
+    "id": "py-backend-fundamentals",
+    "title": "Python backend fundamentals",
+    "summary": "ASGI, type hints, virtual environments, and structuring Python services.",
+    "minutes": 20,
+    "skills": [
+      "ASGI",
+      "Type hints",
+      "Python packages"
+    ],
+    "exercise_ids": []
+  },
+  {
+    "id": "fastapi-setup",
+    "title": "FastAPI setup",
+    "summary": "Create a FastAPI app, expose health endpoints, and inspect OpenAPI metadata.",
+    "minutes": 20,
+    "skills": [
+      "FastAPI app",
+      "JSON responses",
+      "Health checks"
+    ],
+    "exercise_ids": [
+      "fastapi-health"
+    ]
+  },
+  {
+    "id": "routing",
+    "title": "Routing",
+    "summary": "APIRouter, HTTP methods, status codes, and modular route files.",
+    "minutes": 30,
+    "skills": [
+      "APIRouter",
+      "HTTP status codes"
+    ],
+    "exercise_ids": [
+      "catalog-routing"
+    ]
+  },
+  {
+    "id": "params",
+    "title": "Path and query parameters",
+    "summary": "Typed path params, optional query filters, and pagination bounds.",
+    "minutes": 30,
+    "skills": [
+      "Path params",
+      "Query params",
+      "Filtering"
+    ],
+    "exercise_ids": [
+      "catalog-routing"
+    ]
+  },
+  {
+    "id": "request-bodies",
+    "title": "Request bodies",
+    "summary": "Parsing structured JSON payloads and separating input vs output models.",
+    "minutes": 30,
+    "skills": [
+      "Request bodies",
+      "Response models"
+    ],
+    "exercise_ids": [
+      "pydantic-orders"
+    ]
+  },
+  {
+    "id": "pydantic-validation",
+    "title": "Pydantic validation",
+    "summary": "Field constraints, custom validators, and automatic 422 validation errors.",
+    "minutes": 35,
+    "skills": [
+      "Pydantic v2",
+      "Field constraints",
+      "field_validator"
+    ],
+    "exercise_ids": [
+      "pydantic-orders"
+    ]
+  },
+  {
+    "id": "dependency-injection",
+    "title": "Dependency injection",
+    "summary": "Reusable `Depends()` guards for auth, pagination, and database sessions.",
+    "minutes": 35,
+    "skills": [
+      "Depends()",
+      "Header extraction",
+      "Reusable guards"
+    ],
+    "exercise_ids": [
+      "di-api-key"
+    ]
+  },
+  {
+    "id": "middleware",
+    "title": "Middleware",
+    "summary": "ASGI HTTP middleware for request timing, logging, and correlation IDs.",
+    "minutes": 30,
+    "skills": [
+      "HTTP middleware",
+      "Response headers"
+    ],
+    "exercise_ids": [
+      "di-api-key"
+    ]
+  },
+  {
+    "id": "error-handling",
+    "title": "Error handling",
+    "summary": "Domain exceptions and `@app.exception_handler` for consistent error JSON.",
+    "minutes": 30,
+    "skills": [
+      "Exception handlers",
+      "HTTPException",
+      "Error envelopes"
+    ],
+    "exercise_ids": [
+      "error-handlers"
+    ]
+  },
+  {
+    "id": "database-integration",
+    "title": "Database integration",
+    "summary": "Parameterized SQLite queries, schema initialization, and connection lifecycles.",
+    "minutes": 40,
+    "skills": [
+      "SQLite",
+      "Parameterized SQL",
+      "Persistence"
+    ],
+    "exercise_ids": [
+      "sqlite-crud-api"
+    ]
+  },
+  {
+    "id": "crud-apis",
+    "title": "CRUD APIs",
+    "summary": "End-to-end Create, Read, Update, Delete backed by a real relational database.",
+    "minutes": 40,
+    "skills": [
+      "REST CRUD",
+      "SQLite"
+    ],
+    "exercise_ids": [
+      "sqlite-crud-api"
+    ],
+    "project_ids": [
+      "fastapi-task-api"
+    ]
+  },
+  {
+    "id": "authentication",
+    "title": "Authentication",
+    "summary": "Salted password hashing, PyJWT token issuance, and protected dependencies.",
+    "minutes": 45,
+    "skills": [
+      "Password hashing",
+      "PyJWT",
+      "Bearer auth"
+    ],
+    "exercise_ids": [
+      "jwt-auth-api"
+    ],
+    "project_ids": [
+      "fastapi-task-api"
+    ]
+  },
+  {
+    "id": "api-testing",
+    "title": "API testing",
+    "summary": "Automated HTTP testing with `fastapi.testclient.TestClient` and `pytest`.",
+    "minutes": 30,
+    "skills": [
+      "pytest",
+      "TestClient",
+      "Integration testing"
+    ],
+    "exercise_ids": []
+  }
+]

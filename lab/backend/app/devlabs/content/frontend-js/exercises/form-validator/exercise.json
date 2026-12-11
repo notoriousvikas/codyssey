@@ -1,0 +1,24 @@
+{
+  "title": "Build a Composable Form Validator",
+  "module": "form-validation",
+  "difficulty": "Beginner",
+  "xp": 45,
+  "minutes": 20,
+  "kind": "rpc",
+  "entry": "validator.js",
+  "skills": [
+    "Form validation",
+    "UX feedback"
+  ],
+  "requirements": [
+    "Export `validateSignup({ username, email, password, confirmPassword })` returning `{ valid, errors }`.",
+    "Validate `username` (>= 3 chars, alphanumeric/underscore), `email` (valid format), `password` (>= 8 chars with a number), and `confirmPassword === password`."
+  ],
+  "hints": [
+    "Return `{ valid: Object.keys(errors).length === 0, errors }`."
+  ],
+  "id": "form-validator",
+  "tests": [
+    "validator.test.js"
+  ]
+}

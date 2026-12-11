@@ -1,0 +1,33 @@
+{
+  "title": "Connect Express API to MongoDB",
+  "module": "mongodb",
+  "difficulty": "Intermediate",
+  "xp": 85,
+  "minutes": 35,
+  "kind": "server",
+  "entry": "server.js",
+  "needs_mongo": true,
+  "required_files": [
+    "server.js",
+    "models/Note.js"
+  ],
+  "skills": [
+    "Mongoose",
+    "MongoDB persistence",
+    "ObjectId validation"
+  ],
+  "requirements": [
+    "Connect Mongoose to `process.env.MONGODB_URI` before listening on `process.env.PORT`.",
+    "Define a `Note` model in `models/Note.js` with `title` (required String) and `body` (String).",
+    "Implement `POST /api/notes` (`201`), `GET /api/notes` (`200`), and `DELETE /api/notes/:id` (`200` or `404`).",
+    "Data must actually be stored in MongoDB (hidden tests inspect the database directly)."
+  ],
+  "hints": [
+    "Use `mongoose.isValidObjectId(req.params.id)` to return 404/400 on malformed IDs.",
+    "Connect to MongoDB inside an `async function start()` and call `app.listen(...)` after `mongoose.connect(...)` resolves."
+  ],
+  "id": "notes-mongodb",
+  "tests": [
+    "notes.test.js"
+  ]
+}

@@ -1,0 +1,1 @@
+FastAPI automatically serializes Python dicts to JSON and exposes `/openapi.json` using the `title` and `version` passed to `FastAPI(...)`.

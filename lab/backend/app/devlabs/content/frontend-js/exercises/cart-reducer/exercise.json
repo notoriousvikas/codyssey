@@ -1,0 +1,27 @@
+{
+  "title": "Build an Immutable Shopping Cart Reducer",
+  "module": "state-reducers",
+  "difficulty": "Beginner",
+  "xp": 45,
+  "minutes": 25,
+  "kind": "rpc",
+  "entry": "cart.js",
+  "skills": [
+    "Reducers",
+    "Immutability",
+    "State transitions"
+  ],
+  "requirements": [
+    "Export `cartReducer(state, action)` supporting `ADD`, `REMOVE`, `SET_QTY`, and `CLEAR`.",
+    "`ADD` merges quantities if `id` already exists; `SET_QTY` removes the item if `qty <= 0`.",
+    "Never mutate the input `state` or `state.items` array.",
+    "Export `cartTotal(state)` returning the total price."
+  ],
+  "hints": [
+    "Return a new `{ items: [...] }` object on every update."
+  ],
+  "id": "cart-reducer",
+  "tests": [
+    "cart.test.js"
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "fastapi-task-api",
+  "title": "Task Management Backend (FastAPI)",
+  "difficulty": "Advanced",
+  "needs_mongo": false,
+  "summary": "Build a complete multi-file FastAPI Task Management service with PyJWT authentication, SQLite persistence, status filtering, and user ownership.",
+  "overview": "Architect a modular Python backend (`app/main.py`, `app/auth.py`, `app/db.py`, `app/routers/tasks.py`) where every task is persisted in SQLite and strictly isolated per user.",
+  "use_case": "Production Python APIs must enforce authentication, schema validation, durable storage, and per-tenant authorization.",
+  "requirements": [
+    "Salted password hashing & PyJWT login under `/api/auth`",
+    "SQLite persistence for users and tasks",
+    "Protected `/api/tasks` CRUD with `?status=` filter",
+    "Per-user ownership enforcement (403/404 on cross-user access)"
+  ],
+  "api": [
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "desc": "Register user"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "desc": "Login -> `{ token }`"
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks",
+      "desc": "Create task (`201`)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks",
+      "desc": "List caller's tasks (`?status=`)"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/tasks/{id}",
+      "desc": "Update own task"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/tasks/{id}",
+      "desc": "Delete own task"
+    }
+  ],
+  "architecture": "Modular FastAPI package: `app/db.py` handles SQLite, `app/auth.py` handles hashing + JWT dependency, `app/routers/tasks.py` implements task endpoints.",
+  "structure": [
+    "app/main.py",
+    "app/db.py",
+    "app/auth.py",
+    "app/routers/tasks.py"
+  ],
+  "final_xp": 240,
+  "milestones": [
+    {
+      "id": "m1-auth",
+      "title": "Milestone 1: Auth & SQLite Users",
+      "description": "Implement registration, login, and JWT dependency.",
+      "tasks": [
+        "Create users table in SQLite",
+        "Hash passwords and issue JWTs",
+        "Reject unauthenticated `/api/tasks` with 401"
+      ],
+      "required_files": [
+        "app/main.py",
+        "app/auth.py",
+        "app/db.py"
+      ],
+      "tests": [
+        "test_m1_auth.py"
+      ],
+      "xp": 65
+    },
+    {
+      "id": "m2-crud-ownership",
+      "title": "Milestone 2: Task CRUD, Filtering & Ownership",
+      "description": "Implement full task CRUD with status filtering and cross-user isolation.",
+      "tasks": [
+        "Persist tasks in SQLite",
+        "Filter by `?status=`",
+        "Block cross-user updates/deletes"
+      ],
+      "required_files": [
+        "app/routers/tasks.py"
+      ],
+      "tests": [
+        "test_m2_tasks.py"
+      ],
+      "xp": 100
+    }
+  ]
+}

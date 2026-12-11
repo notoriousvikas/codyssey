@@ -1,0 +1,102 @@
+{
+  "title": "Authentication & Authorization API",
+  "difficulty": "Intermediate",
+  "needs_mongo": false,
+  "summary": "Build a production-grade authentication backend with registration, bcrypt password hashing, JWT login, protected routes, and role-based authorization.",
+  "overview": "Authentication is the security backbone of every web application. You will build a multi-file Express authentication service with clean separation between routes, controllers, auth middleware, and error handling.",
+  "use_case": "SaaS applications require secure onboarding, credential verification, stateless JWT sessions, and role-restricted admin endpoints.",
+  "requirements": [
+    "User registration with email normalization, duplicate rejection (`409`), and bcrypt password hashing",
+    "Login endpoint verifying passwords and issuing signed JWTs (`process.env.JWT_SECRET`)",
+    "Auth middleware verifying `Authorization: Bearer <token>` and attaching `req.user`",
+    "Role-based authorization middleware (`requireRole('admin')`) protecting `/api/admin/users`",
+    "Input validation (`400`/`422`) and centralized error handling"
+  ],
+  "api": [
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "desc": "Register `{ name, email, password, role? }` (`201`)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "desc": "Login `{ email, password }` -> `{ token, user }`"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "desc": "Protected profile of current user"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/users",
+      "desc": "Admin-only list of users (no password hashes)"
+    }
+  ],
+  "architecture": "`routes/auth.js` -> `controllers/authController.js` -> `store/users.js`, guarded by `middleware/auth.js` (`authenticate`, `requireRole`).",
+  "structure": [
+    "server.js",
+    "store/users.js",
+    "middleware/auth.js",
+    "controllers/authController.js",
+    "routes/auth.js"
+  ],
+  "final_xp": 220,
+  "milestones": [
+    {
+      "id": "m1-register",
+      "title": "Milestone 1: Registration & Password Hashing",
+      "description": "Implement `POST /api/auth/register` with bcrypt hashing, duplicate email detection (`409`), and safe responses (never expose passwordHash).",
+      "tasks": [
+        "Validate email & password (min 6 chars)",
+        "Hash password with bcrypt",
+        "Reject duplicate email with 409"
+      ],
+      "required_files": [
+        "server.js",
+        "controllers/authController.js",
+        "routes/auth.js"
+      ],
+      "tests": [
+        "m1_register.js"
+      ],
+      "xp": 55
+    },
+    {
+      "id": "m2-login",
+      "title": "Milestone 2: Login & JWT Issuance",
+      "description": "Implement `POST /api/auth/login` verifying bcrypt hashes and returning a signed JWT.",
+      "tasks": [
+        "Verify credentials with bcrypt.compare",
+        "Sign JWT with `process.env.JWT_SECRET`",
+        "Return 401 on wrong password"
+      ],
+      "required_files": [
+        "controllers/authController.js"
+      ],
+      "tests": [
+        "m2_login.js"
+      ],
+      "xp": 55
+    },
+    {
+      "id": "m3-protected",
+      "title": "Milestone 3: Protected Routes & Role Authorization",
+      "description": "Implement `middleware/auth.js` (`authenticate` and `requireRole`) to guard `/api/auth/me` and `/api/admin/users`.",
+      "tasks": [
+        "Verify Bearer JWT on `/api/auth/me`",
+        "Return 403 for non-admin on `/api/admin/users`",
+        "Return 200 user list for admin"
+      ],
+      "required_files": [
+        "middleware/auth.js"
+      ],
+      "tests": [
+        "m3_protected.js"
+      ],
+      "xp": 65
+    }
+  ],
+  "id": "auth-api"
+}

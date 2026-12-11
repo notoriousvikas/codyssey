@@ -1,0 +1,1 @@
+Separating routers into `app/routers/` keeps `app/main.py` clean. FastAPI automatically parses and type-checks `max_price: float | None = None` and `limit: int = 50`.

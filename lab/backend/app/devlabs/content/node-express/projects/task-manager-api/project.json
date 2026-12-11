@@ -1,0 +1,111 @@
+{
+  "title": "Task Management Backend",
+  "difficulty": "Advanced",
+  "needs_mongo": false,
+  "summary": "Build a multi-user Task Management REST API with JWT authentication, full CRUD, status filtering, and strict per-user task ownership.",
+  "overview": "Combine authentication, authorization, and CRUD into one cohesive backend. Users can only view, update, and delete their own tasks \u2014 cross-user access must be blocked.",
+  "use_case": "Personal and team productivity apps (Linear, Jira, Todoist) must isolate user data and support fast status filtering.",
+  "requirements": [
+    "User registration & JWT login (`/api/auth/register`, `/api/auth/login`)",
+    "Protected `/api/tasks` endpoints requiring `Authorization: Bearer <token>`",
+    "Create, list, get, update (`PATCH`/`PUT`), and delete tasks",
+    "Filter tasks by `?status=todo|in_progress|done`",
+    "Strict ownership: users only see their own tasks and get `403`/`404` when accessing another user's task"
+  ],
+  "api": [
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "desc": "Register user"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "desc": "Login -> `{ token }`"
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks",
+      "desc": "Create task `{ title, status? }` (`201`)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks",
+      "desc": "List caller's tasks (`?status=`)"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/tasks/:id",
+      "desc": "Update own task"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/tasks/:id",
+      "desc": "Delete own task"
+    }
+  ],
+  "architecture": "`server.js` mounts `routes/auth.js` and `routes/tasks.js`; `middleware/auth.js` populates `req.user`; `controllers/taskController.js` scopes every query to `req.user.id`.",
+  "structure": [
+    "server.js",
+    "middleware/auth.js",
+    "routes/auth.js",
+    "routes/tasks.js",
+    "controllers/taskController.js"
+  ],
+  "final_xp": 250,
+  "milestones": [
+    {
+      "id": "m1-auth",
+      "title": "Milestone 1: Authentication Foundation",
+      "description": "Implement `/api/auth/register`, `/api/auth/login`, and `middleware/auth.js` protecting `/api/tasks`.",
+      "tasks": [
+        "Register & login with bcrypt + JWT",
+        "Reject unauthenticated `/api/tasks` requests with 401"
+      ],
+      "required_files": [
+        "server.js",
+        "middleware/auth.js",
+        "routes/auth.js"
+      ],
+      "tests": [
+        "m1_auth.js"
+      ],
+      "xp": 60
+    },
+    {
+      "id": "m2-crud-filter",
+      "title": "Milestone 2: Task CRUD & Status Filtering",
+      "description": "Implement create, list (with `?status=`), update (`PATCH`/`PUT`), and delete on `/api/tasks`.",
+      "tasks": [
+        "Validate title and status (`todo`, `in_progress`, `done`)",
+        "Support `?status=` filter",
+        "Update and delete tasks"
+      ],
+      "required_files": [
+        "routes/tasks.js",
+        "controllers/taskController.js"
+      ],
+      "tests": [
+        "m2_crud.js"
+      ],
+      "xp": 75
+    },
+    {
+      "id": "m3-ownership",
+      "title": "Milestone 3: User-Specific Task Ownership",
+      "description": "Ensure Alice never sees, modifies, or deletes Bob's tasks.",
+      "tasks": [
+        "Scope `GET /api/tasks` to `req.user.id`",
+        "Block cross-user `PATCH`/`DELETE` with 403 or 404"
+      ],
+      "required_files": [
+        "controllers/taskController.js"
+      ],
+      "tests": [
+        "m3_ownership.js"
+      ],
+      "xp": 85
+    }
+  ],
+  "id": "task-manager-api"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "python-fastapi",
+  "category": "backend",
+  "label": "Python + FastAPI",
+  "short": "Python + FastAPI",
+  "runtime": "python",
+  "language": "python",
+  "monaco_language": "python",
+  "tagline": "Type-safe async Python APIs with Pydantic, dependency injection and OpenAPI.",
+  "description": "Master modern Python backend engineering with FastAPI: path & query parameters, Pydantic v2 validation, dependency injection, middleware, exception handlers, SQLite database persistence, JWT authentication, and automated pytest verification.",
+  "accent": "#38bdf8",
+  "default_entry": "uvicorn:app.main:app",
+  "stack": [
+    "Python 3.14",
+    "FastAPI",
+    "Pydantic v2",
+    "PyJWT",
+    "SQLite",
+    "pytest"
+  ],
+  "run_help": "FastAPI, Pydantic, httpx, PyJWT, and SQLite3 are pre-installed in the sandbox. Expose your FastAPI instance as `app` in `app/main.py`."
+}

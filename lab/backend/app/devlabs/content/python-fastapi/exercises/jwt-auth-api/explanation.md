@@ -1,0 +1,1 @@
+Salted `pbkdf2_hmac` / `scrypt` protects passwords without extra native dependencies, and `Depends(get_current_user)` keeps protected routes concise.

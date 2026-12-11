@@ -1,0 +1,30 @@
+{
+  "title": "Order Validation with Pydantic v2",
+  "module": "pydantic-validation",
+  "difficulty": "Intermediate",
+  "xp": 65,
+  "minutes": 30,
+  "kind": "server",
+  "entry": "uvicorn:app.main:app",
+  "required_files": [
+    "app/main.py"
+  ],
+  "skills": [
+    "Pydantic v2",
+    "Field constraints",
+    "Custom validators"
+  ],
+  "requirements": [
+    "`POST /api/orders` accepts `{ customer_email, items: [{ sku, qty, unit_price }], coupon_code? }`.",
+    "Validate: `items` must be non-empty, `qty >= 1`, `unit_price > 0`, `customer_email` contains `@` and `.`.",
+    "Compute `total` server-side; if `coupon_code == 'CAMPUS10'`, apply a 10% discount.",
+    "Return `201` with `{ customer_email, item_count, total }`, or `422` on invalid input."
+  ],
+  "hints": [
+    "Use `@field_validator('customer_email')` to validate email format and lowercase it."
+  ],
+  "id": "pydantic-orders",
+  "tests": [
+    "test_orders.py"
+  ]
+}

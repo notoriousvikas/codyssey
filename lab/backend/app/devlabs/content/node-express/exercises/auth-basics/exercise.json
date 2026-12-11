@@ -1,0 +1,27 @@
+{
+  "title": "JWT Authentication & Password Hashing",
+  "module": "auth",
+  "difficulty": "Intermediate",
+  "xp": 80,
+  "minutes": 35,
+  "kind": "server",
+  "entry": "server.js",
+  "skills": [
+    "bcrypt",
+    "JWT",
+    "Bearer auth"
+  ],
+  "requirements": [
+    "`POST /auth/register` hashes password with `bcrypt`, rejects duplicate email (`409`), and returns `201` without password.",
+    "`POST /auth/login` verifies password and returns `200` `{ token }` signed with `process.env.JWT_SECRET`.",
+    "`GET /auth/me` verifies `Authorization: Bearer <token>` and returns the authenticated user (`401` if missing/invalid)."
+  ],
+  "hints": [
+    "Use `const bcrypt = require('bcrypt');` (or `bcryptjs`) and `const jwt = require('jsonwebtoken');`.",
+    "Sign with `jwt.sign({ sub: user.id, email: user.email }, process.env.JWT_SECRET, { expiresIn: '1h' })`."
+  ],
+  "id": "auth-basics",
+  "tests": [
+    "auth.test.js"
+  ]
+}

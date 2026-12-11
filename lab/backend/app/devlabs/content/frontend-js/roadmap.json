@@ -1,0 +1,43 @@
+[
+  {
+    "id": "state-reducers",
+    "title": "Immutable State & Reducers",
+    "summary": "Write pure Redux/useReducer-style state transitions for shopping carts and lists.",
+    "minutes": 25,
+    "skills": [
+      "Immutability",
+      "Reducers",
+      "Derived state"
+    ],
+    "exercise_ids": [
+      "cart-reducer"
+    ]
+  },
+  {
+    "id": "reactive-store",
+    "title": "Reactive Store & Event Bus",
+    "summary": "Implement a lightweight observable store with subscriptions and unsubscribe cleanup.",
+    "minutes": 30,
+    "skills": [
+      "Pub/Sub",
+      "Closures",
+      "Memory-safe cleanup"
+    ],
+    "exercise_ids": [
+      "mini-store"
+    ]
+  },
+  {
+    "id": "form-validation",
+    "title": "Frontend Form Validator",
+    "summary": "Build a composable schema validator for real-time form feedback.",
+    "minutes": 25,
+    "skills": [
+      "Validation",
+      "UX error messages"
+    ],
+    "exercise_ids": [
+      "form-validator"
+    ]
+  }
+]

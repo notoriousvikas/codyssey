@@ -1,0 +1,15 @@
+﻿{
+  "id": "node-express",
+  "category": "backend",
+  "label": "Node.js + Express.js",
+  "short": "Node + Express",
+  "runtime": "node",
+  "language": "javascript",
+  "monaco_language": "javascript",
+  "tagline": "Event-driven servers, middleware and REST APIs on the JavaScript runtime.",
+  "description": "Learn backend engineering the way it is done in production Node teams: modules, the HTTP lifecycle, Express routing and middleware, validation, error handling, MongoDB persistence, JWT authentication and automated API testing. Every exercise runs your real server in an isolated sandbox and is graded by hidden HTTP tests.",
+  "accent": "#4ade80",
+  "default_entry": "server.js",
+  "stack": ["Node 22", "Express 4", "Mongoose 8", "jsonwebtoken", "bcryptjs"],
+  "run_help": "Dependencies (express, mongoose, mongodb, jsonwebtoken, bcryptjs, cors) are pre-installed in the sandbox. Read configuration from process.env (PORT, MONGODB_URI, JWT_SECRET)."
+}

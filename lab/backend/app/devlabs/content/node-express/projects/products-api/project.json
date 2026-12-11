@@ -1,0 +1,130 @@
+{
+  "title": "Product Management REST API",
+  "difficulty": "Intermediate",
+  "needs_mongo": true,
+  "summary": "Build a complete MongoDB-backed Product Management backend with Express, Mongoose, request validation, and centralized error handling.",
+  "overview": "Every e-commerce platform needs a reliable catalog service. You will build a multi-file Express + MongoDB REST API from scratch, structured into config, models, controllers, routes, and middleware.",
+  "use_case": "Storefront and admin dashboards need to create, browse, filter, update, and retire products with strict validation and durable persistence.",
+  "requirements": [
+    "Express server reading `PORT` and `MONGODB_URI` from environment variables",
+    "Mongoose `Product` model with `name`, `price`, `category`, `stock`, and timestamps",
+    "Full CRUD endpoints under `/api/products` with category/price filtering",
+    "Field-level request validation returning `400`/`422` on invalid payloads",
+    "Centralized error-handling middleware returning consistent JSON errors"
+  ],
+  "api": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "desc": "Returns `{ status: 'ok', db: 'connected' }`"
+    },
+    {
+      "method": "POST",
+      "path": "/api/products",
+      "desc": "Create product (`201`)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/products",
+      "desc": "List products (supports `?category=&minPrice=&maxPrice=`)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/products/:id",
+      "desc": "Get single product (`200` or `404`)"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/products/:id",
+      "desc": "Update product (`200` or `404`)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/products/:id",
+      "desc": "Delete product (`200` or `404`)"
+    }
+  ],
+  "architecture": "Layered Express architecture: `server.js` bootstraps DB + Express; `routes/products.js` delegates to `controllers/productController.js`; `models/Product.js` defines the Mongoose schema; `middleware/errorHandler.js` formats errors.",
+  "structure": [
+    "server.js",
+    "config/db.js",
+    "models/Product.js",
+    "controllers/productController.js",
+    "routes/products.js",
+    "middleware/errorHandler.js"
+  ],
+  "final_xp": 200,
+  "milestones": [
+    {
+      "id": "m1-setup",
+      "title": "Milestone 1: Express Server, MongoDB Connection & Model",
+      "description": "Connect Mongoose to `process.env.MONGODB_URI`, define `models/Product.js`, and expose `GET /health`.",
+      "tasks": [
+        "Connect Mongoose in `config/db.js`",
+        "Create `models/Product.js` schema",
+        "Expose `GET /health` returning `{ status: 'ok', db: 'connected' }`"
+      ],
+      "required_files": [
+        "server.js",
+        "config/db.js",
+        "models/Product.js"
+      ],
+      "tests": [
+        "m1_setup.js"
+      ],
+      "xp": 50
+    },
+    {
+      "id": "m2-create-read",
+      "title": "Milestone 2: Create & Read Endpoints",
+      "description": "Implement `POST /api/products`, `GET /api/products` (with `?category=` filter), and `GET /api/products/:id`.",
+      "tasks": [
+        "Persist created products in MongoDB",
+        "List and filter products by category",
+        "Fetch by ObjectId with 404 when missing"
+      ],
+      "required_files": [
+        "routes/products.js",
+        "controllers/productController.js"
+      ],
+      "tests": [
+        "m2_create_read.js"
+      ],
+      "xp": 60
+    },
+    {
+      "id": "m3-update-delete",
+      "title": "Milestone 3: Update & Delete Endpoints",
+      "description": "Implement `PUT /api/products/:id` and `DELETE /api/products/:id` with persistence verification.",
+      "tasks": [
+        "Update existing product and return updated document",
+        "Delete product from MongoDB",
+        "Return 404 for unknown or invalid IDs"
+      ],
+      "required_files": [
+        "controllers/productController.js"
+      ],
+      "tests": [
+        "m3_update_delete.js"
+      ],
+      "xp": 60
+    },
+    {
+      "id": "m4-validation-errors",
+      "title": "Milestone 4: Validation & Centralized Error Handling",
+      "description": "Validate payloads (non-empty `name`, non-negative `price`, integer `stock >= 0`) and route all errors through `middleware/errorHandler.js`.",
+      "tasks": [
+        "Reject invalid create/update payloads with 400/422",
+        "Return consistent JSON errors via `middleware/errorHandler.js`"
+      ],
+      "required_files": [
+        "middleware/errorHandler.js"
+      ],
+      "tests": [
+        "m4_validation.js"
+      ],
+      "xp": 60
+    }
+  ],
+  "id": "products-api"
+}

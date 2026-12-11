@@ -1,0 +1,32 @@
+{
+  "title": "Implement API Key & Timing Middleware",
+  "module": "middleware",
+  "difficulty": "Intermediate",
+  "xp": 65,
+  "minutes": 25,
+  "kind": "server",
+  "entry": "server.js",
+  "required_files": [
+    "server.js",
+    "middleware/apiKey.js"
+  ],
+  "skills": [
+    "Express middleware",
+    "HTTP headers",
+    "Request lifecycle"
+  ],
+  "requirements": [
+    "Implement `middleware/apiKey.js` checking `req.headers['x-api-key']` against `process.env.API_KEY || 'campus-secret-key'`.",
+    "Missing header returns `401` `{ error: 'API key required' }`; wrong key returns `403` `{ error: 'Invalid API key' }`.",
+    "Add a timing middleware that sets response header `X-Response-Time-Ms` on every request.",
+    "`GET /public` works without a key; `GET /api/secret` requires a valid key and returns `{ secret: 'granted' }`."
+  ],
+  "hints": [
+    "To set `X-Response-Time-Ms` before headers are flushed, wrap `res.end` or set it right before sending, or hook `res.setHeader`.",
+    "Attach `requireApiKey` only to `/api/secret` (or `/api`), leaving `/public` open."
+  ],
+  "id": "api-key-middleware",
+  "tests": [
+    "middleware.test.js"
+  ]
+}

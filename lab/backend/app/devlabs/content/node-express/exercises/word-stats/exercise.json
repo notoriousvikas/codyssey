@@ -1,0 +1,27 @@
+{
+  "title": "Build a Log & Word Frequency Analyzer",
+  "module": "node-fundamentals",
+  "difficulty": "Beginner",
+  "xp": 35,
+  "minutes": 20,
+  "kind": "rpc",
+  "entry": "analyzer.js",
+  "skills": [
+    "Node.js",
+    "Maps & sorting",
+    "string parsing"
+  ],
+  "requirements": [
+    "Export `wordFrequency(text)` returning a plain object mapping lowercase words to counts (ignore punctuation).",
+    "Export `topWords(text, n)` returning the top `n` `{ word, count }` objects sorted by count desc, then word asc.",
+    "Export `parseLogLine(line)` parsing `[LEVEL] service: message` into `{ level, service, message }` or `null` if invalid."
+  ],
+  "hints": [
+    "Use `text.toLowerCase().match(/[a-z0-9]+/g) || []` to tokenize cleanly.",
+    "For deterministic sorting in `topWords`, break ties with `a.word.localeCompare(b.word)`."
+  ],
+  "id": "word-stats",
+  "tests": [
+    "analyzer.test.js"
+  ]
+}

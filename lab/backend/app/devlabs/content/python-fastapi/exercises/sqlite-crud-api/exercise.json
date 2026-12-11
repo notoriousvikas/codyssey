@@ -1,0 +1,29 @@
+{
+  "title": "Build a SQLite-Backed CRUD API",
+  "module": "database-integration",
+  "difficulty": "Intermediate",
+  "xp": 85,
+  "minutes": 35,
+  "kind": "server",
+  "entry": "uvicorn:app.main:app",
+  "required_files": [
+    "app/main.py"
+  ],
+  "skills": [
+    "SQLite3",
+    "Parameterized SQL",
+    "CRUD API"
+  ],
+  "requirements": [
+    "Initialize a SQLite database (`os.getenv('SQLITE_PATH', 'books.db')`) with a `books(id, title, author)` table.",
+    "Implement `POST /api/books` (`201`), `GET /api/books`, `GET /api/books/{id}`, `PUT /api/books/{id}`, and `DELETE /api/books/{id}`.",
+    "Use parameterized SQL queries and return `404` for unknown IDs."
+  ],
+  "hints": [
+    "Set `conn.row_factory = sqlite3.Row` so rows convert cleanly via `dict(row)`."
+  ],
+  "id": "sqlite-crud-api",
+  "tests": [
+    "test_sqlite.py"
+  ]
+}

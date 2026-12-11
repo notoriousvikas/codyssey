@@ -1,0 +1,28 @@
+{
+  "title": "Build a Raw Node.js HTTP Server",
+  "module": "http-lifecycle",
+  "difficulty": "Beginner",
+  "xp": 45,
+  "minutes": 25,
+  "kind": "server",
+  "entry": "server.js",
+  "skills": [
+    "Node http module",
+    "JSON body streaming",
+    "HTTP status codes"
+  ],
+  "requirements": [
+    "Use Node's built-in `http` module (do not use Express) and listen on `process.env.PORT`.",
+    "`GET /ping` returns `200` with JSON `{ \"pong\": true }`.",
+    "`POST /echo` reads the JSON body and returns `200` with `{ \"received\": <body> }`, or `400` on invalid JSON.",
+    "Any unknown route returns `404` with `{ \"error\": \"Not Found\" }`."
+  ],
+  "hints": [
+    "Collect request chunks in `req.on('data', ...)` and parse in `req.on('end', ...)`.",
+    "Always set `Content-Type: application/json` before calling `res.end(...)`."
+  ],
+  "id": "raw-http-server",
+  "tests": [
+    "http.test.js"
+  ]
+}

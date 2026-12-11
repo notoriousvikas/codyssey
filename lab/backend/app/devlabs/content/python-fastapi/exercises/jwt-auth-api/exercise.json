@@ -1,0 +1,29 @@
+{
+  "title": "JWT Authentication in FastAPI",
+  "module": "authentication",
+  "difficulty": "Intermediate",
+  "xp": 80,
+  "minutes": 35,
+  "kind": "server",
+  "entry": "uvicorn:app.main:app",
+  "required_files": [
+    "app/main.py"
+  ],
+  "skills": [
+    "PyJWT",
+    "Password hashing",
+    "Depends()"
+  ],
+  "requirements": [
+    "`POST /auth/register` hashes passwords with salted `hashlib.scrypt` (or `pbkdf2_hmac`), rejects duplicates (`409`), returns `201`.",
+    "`POST /auth/login` verifies password and signs a JWT with `PyJWT` (`import jwt`).",
+    "`GET /auth/me` verifies `Authorization: Bearer <token>` via `Depends` and returns `{ id, email }`."
+  ],
+  "hints": [
+    "Use `hmac.compare_digest` when comparing derived password hashes."
+  ],
+  "id": "jwt-auth-api",
+  "tests": [
+    "test_jwt_auth.py"
+  ]
+}

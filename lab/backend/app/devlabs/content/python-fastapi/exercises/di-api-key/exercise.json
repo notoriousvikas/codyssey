@@ -1,0 +1,30 @@
+{
+  "title": "Dependency Injection & Timing Middleware",
+  "module": "dependency-injection",
+  "difficulty": "Intermediate",
+  "xp": 70,
+  "minutes": 25,
+  "kind": "server",
+  "entry": "uvicorn:app.main:app",
+  "required_files": [
+    "app/main.py"
+  ],
+  "skills": [
+    "Depends()",
+    "HTTP middleware",
+    "Headers"
+  ],
+  "requirements": [
+    "Write a `require_api_key` dependency reading `X-API-Key` header (expected: `os.getenv('API_KEY', 'fastapi-secret')`).",
+    "Missing key -> `401`; invalid key -> `403`.",
+    "Add HTTP middleware setting `X-Process-Time-Ms` on every response.",
+    "`GET /public` is open; `GET /private` uses `Depends(require_api_key)` and returns `{ 'access': 'granted' }`."
+  ],
+  "hints": [
+    "Use `x_api_key: Optional[str] = Header(default=None)` inside `require_api_key`."
+  ],
+  "id": "di-api-key",
+  "tests": [
+    "test_di.py"
+  ]
+}

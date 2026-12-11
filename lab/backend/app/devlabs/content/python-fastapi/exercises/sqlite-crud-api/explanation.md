@@ -1,0 +1,1 @@
+Using `sqlite3` with `with get_conn() as conn:` ensures atomic commits and zero SQL injection risk via `?` placeholders.

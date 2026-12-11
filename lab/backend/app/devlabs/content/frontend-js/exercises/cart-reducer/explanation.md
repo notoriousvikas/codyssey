@@ -1,0 +1,1 @@
+Using `.map` and `.filter` returns fresh arrays so React/Redux shallow equality checks detect updates reliably.

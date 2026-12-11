@@ -1,0 +1,29 @@
+{
+  "title": "Build a FastAPI Health & Status Service",
+  "module": "fastapi-setup",
+  "difficulty": "Beginner",
+  "xp": 40,
+  "minutes": 20,
+  "kind": "server",
+  "entry": "uvicorn:app.main:app",
+  "required_files": [
+    "app/main.py"
+  ],
+  "skills": [
+    "FastAPI",
+    "Routing",
+    "JSON responses"
+  ],
+  "requirements": [
+    "Expose a FastAPI instance `app` in `app/main.py` with `title='Campus FastAPI'` and `version='1.0.0'`.",
+    "`GET /health` returns `200` with `{ 'status': 'ok', 'service': 'campus-fastapi' }`.",
+    "`GET /info` returns `200` with `{ 'title': app.title, 'version': app.version }`."
+  ],
+  "hints": [
+    "Instantiate `app = FastAPI(title='Campus FastAPI', version='1.0.0')`."
+  ],
+  "id": "fastapi-health",
+  "tests": [
+    "test_health.py"
+  ]
+}

@@ -1,0 +1,1 @@
+Using `Depends()` makes security guards declarative and automatically documents them in OpenAPI.

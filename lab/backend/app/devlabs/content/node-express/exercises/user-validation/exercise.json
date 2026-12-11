@@ -1,0 +1,27 @@
+{
+  "title": "Build a Request Validation Layer",
+  "module": "validation",
+  "difficulty": "Intermediate",
+  "xp": 65,
+  "minutes": 25,
+  "kind": "server",
+  "entry": "server.js",
+  "skills": [
+    "Input validation",
+    "422 Unprocessable Entity",
+    "Middleware"
+  ],
+  "requirements": [
+    "`POST /api/users` validates `name` (string, >= 2 chars), `email` (valid email format), and `age` (integer between 13 and 120).",
+    "When invalid, return `422` with `{ error: 'Validation failed', details: [{ field, message }] }` listing all failing fields.",
+    "When valid, return `201` with the normalized user (`email` lowercased, `name` trimmed)."
+  ],
+  "hints": [
+    "Collect all field errors into an array instead of returning on the first error.",
+    "Use `Number.isInteger(age)` so floats like `20.5` or strings like `'20'` are caught."
+  ],
+  "id": "user-validation",
+  "tests": [
+    "validation.test.js"
+  ]
+}

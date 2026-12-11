@@ -1,0 +1,31 @@
+{
+  "title": "Build a Filterable Catalog API with APIRouter",
+  "module": "routing",
+  "difficulty": "Beginner",
+  "xp": 60,
+  "minutes": 30,
+  "kind": "server",
+  "entry": "uvicorn:app.main:app",
+  "required_files": [
+    "app/main.py",
+    "app/routers/items.py"
+  ],
+  "skills": [
+    "APIRouter",
+    "Path params",
+    "Query params"
+  ],
+  "requirements": [
+    "Define an `APIRouter` in `app/routers/items.py` mounted at `/api/items` in `app/main.py`.",
+    "`POST /api/items` creates an item `{ name, category, price }` and returns `201` with `id`.",
+    "`GET /api/items` supports optional `category`, `max_price`, and `limit` query parameters.",
+    "`GET /api/items/{item_id}` returns the item or `404`."
+  ],
+  "hints": [
+    "Use `HTTPException(status_code=404, detail='Item not found')` when an ID does not exist."
+  ],
+  "id": "catalog-routing",
+  "tests": [
+    "test_catalog.py"
+  ]
+}

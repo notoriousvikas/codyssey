@@ -1,0 +1,32 @@
+{
+  "title": "Create Product CRUD API Routes",
+  "module": "routing",
+  "difficulty": "Beginner",
+  "xp": 60,
+  "minutes": 30,
+  "kind": "server",
+  "entry": "server.js",
+  "required_files": [
+    "server.js",
+    "routes/products.js"
+  ],
+  "skills": [
+    "express.Router",
+    "CRUD routes",
+    "HTTP status codes"
+  ],
+  "requirements": [
+    "Mount an `express.Router()` from `routes/products.js` at `/api/products`.",
+    "`POST /api/products` validates `name` (non-empty string) and `price` (number >= 0), assigns an `id`, and returns `201`.",
+    "`GET /api/products` returns `200` with an array of all products (supports optional `?category=` filter).",
+    "`GET /api/products/:id`, `PUT /api/products/:id`, and `DELETE /api/products/:id` work and return `404` when not found."
+  ],
+  "hints": [
+    "Use `router.get('/', ...)`, `router.post('/', ...)`, `router.get('/:id', ...)`, `router.put('/:id', ...)`, `router.delete('/:id', ...)`.",
+    "Keep an auto-incrementing integer ID or string ID and compare IDs consistently (`String(p.id) === req.params.id`)."
+  ],
+  "id": "product-routes",
+  "tests": [
+    "products.test.js"
+  ]
+}

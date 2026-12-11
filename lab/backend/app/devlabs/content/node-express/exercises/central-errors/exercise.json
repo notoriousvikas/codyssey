@@ -1,0 +1,32 @@
+{
+  "title": "Implement Centralized Error Handling",
+  "module": "error-handling",
+  "difficulty": "Intermediate",
+  "xp": 70,
+  "minutes": 30,
+  "kind": "server",
+  "entry": "server.js",
+  "required_files": [
+    "server.js",
+    "middleware/errorHandler.js"
+  ],
+  "skills": [
+    "AppError",
+    "Express error middleware",
+    "Async error handling"
+  ],
+  "requirements": [
+    "Export `AppError` (with `statusCode` and `code`) and `errorHandler(err, req, res, next)` from `middleware/errorHandler.js`.",
+    "Operational `AppError` instances return `err.statusCode` with `{ error: { code, message } }`.",
+    "Unexpected errors return `500` with `{ error: { code: 'INTERNAL_ERROR', message: 'Internal server error' } }` without leaking stack traces.",
+    "Handle both sync throws (`GET /boom/sync`), async rejections (`GET /boom/async`), and operational errors (`GET /items/:id` throwing 404)."
+  ],
+  "hints": [
+    "Express 5 catches rejected async route handlers automatically, or you can forward with `next(err)`.",
+    "An error middleware MUST declare all 4 parameters `(err, req, res, next)` so Express recognizes it."
+  ],
+  "id": "central-errors",
+  "tests": [
+    "errors.test.js"
+  ]
+}

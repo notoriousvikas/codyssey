@@ -1,0 +1,1 @@
+Computing totals server-side and enforcing constraints in Pydantic prevents client-side price tampering and guarantees clean 422 validation errors.

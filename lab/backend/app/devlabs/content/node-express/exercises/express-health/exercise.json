@@ -1,0 +1,31 @@
+{
+  "title": "Build an Express Server with Health Check",
+  "module": "express-setup",
+  "difficulty": "Beginner",
+  "xp": 40,
+  "minutes": 20,
+  "kind": "server",
+  "entry": "server.js",
+  "required_files": [
+    "server.js"
+  ],
+  "skills": [
+    "Express setup",
+    "JSON responses",
+    "Health checks"
+  ],
+  "requirements": [
+    "Initialize an Express app in `server.js` and listen on `process.env.PORT || 3000`.",
+    "`GET /health` returns `200` with `{ status: \"ok\", service: \"campus-api\", uptime: <number> }`.",
+    "`GET /version` returns `200` with `{ version: \"1.0.0\" }`.",
+    "Unknown routes return `404` with JSON `{ error: \"Route not found\" }`."
+  ],
+  "hints": [
+    "Use `process.uptime()` for the numeric `uptime` field.",
+    "Place the 404 middleware at the very end, after all route handlers."
+  ],
+  "id": "express-health",
+  "tests": [
+    "health.test.js"
+  ]
+}

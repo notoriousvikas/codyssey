@@ -1,0 +1,20 @@
+{
+  "id": "frontend-js",
+  "category": "frontend",
+  "label": "Frontend JavaScript & State",
+  "short": "Frontend JS",
+  "runtime": "node",
+  "language": "javascript",
+  "monaco_language": "javascript",
+  "tagline": "State reducers, async UI utilities, form validation and reactive stores.",
+  "description": "Build the real engineering logic that powers modern web frontends: immutable state reducers, reactive pub/sub stores, debounced async helpers, and accessible form validation \u2014 all verified by automated behavioral tests.",
+  "accent": "#fbbf24",
+  "default_entry": "solution.js",
+  "stack": [
+    "ES2024",
+    "Immutable State",
+    "Async JS",
+    "Event Stores"
+  ],
+  "run_help": "Export the required functions from your module. Hidden behavioral tests call your exported functions directly in an isolated sandbox."
+}
