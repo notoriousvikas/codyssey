@@ -10,6 +10,7 @@ interface CampusState {
   graphicsPreset: GraphicsPreset
   mapPlayer: { position: Point3; scene: SceneId } | null
   objective: ObjectiveId | undefined
+  mentorSpeaking: boolean
   setCameraTarget: (target: CameraTarget) => void
   setGraphicsPreset: (preset: GraphicsPreset) => void
 }
@@ -19,6 +20,7 @@ export const useCampusStore = create<CampusState>((set) => ({
   mapPlayer: null,
   objective: undefined,
   graphicsPreset: env.defaultGraphics,
+  mentorSpeaking: false,
   setCameraTarget: (cameraTarget) => set({ cameraTarget }),
   setGraphicsPreset: (graphicsPreset) => set({ graphicsPreset }),
 }))

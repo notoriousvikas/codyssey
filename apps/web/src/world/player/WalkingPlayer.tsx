@@ -137,7 +137,7 @@ export function WalkingPlayer({ start, reducedMotion, onPosition, paused, height
       if (candidate) {
         focus.set(...actionPoint(candidate))
         ray.set(eye, sight)
-        aligned = (!aimed.current && !captured.current) ||
+        aligned = candidate.id === 'exit' || (!aimed.current && !captured.current) ||
           (ray.distanceSqToPoint(focus) <= 0.98 && vectors.offset.copy(focus).sub(eye).dot(sight) >= 0)
         if (aligned) {
           for (let i = 1; i < 8; i++) {

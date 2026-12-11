@@ -2,7 +2,7 @@ import { campus } from '../config/campus'
 import type { DistrictId, Point3 } from '../config/types'
 
 export type SceneId = 'campus' | DistrictId
-export type StationId = 'guide' | 'teacher' | 'lab' | 'student' | 'host'
+export type StationId = 'guide' | 'mentor' | 'teacher' | 'lab' | 'student' | 'host'
 
 const rooms = {
   learn: { name: 'Classroom', npc: 'Sensei', station: 'teacher', role: 'Teacher', accent: '#dfb761' },
@@ -28,7 +28,7 @@ export function actionPoint(action: Action): Point3 {
     const [x, y, z] = district.entrance
     return [x + Math.sin(district.rotationY) * 0.55, y + 1.35, z + Math.cos(district.rotationY) * 0.55]
   }
-  const [x, y, z] = action.id === 'exit' ? roomExit : action.station === 'guide' ? campus.spawn.guide : roomNpc
+  const [x, y, z] = action.id === 'exit' ? roomExit : action.station === 'guide' ? campus.spawn.guide : action.station === 'mentor' ? campus.spawn.mentor : roomNpc
   return [x, y + 1.42, z]
 }
 
@@ -40,6 +40,7 @@ export function nearbyAction(scene: SceneId, [x, , z]: Point3): Action | undefin
       .sort((a, b) => distance(a.interaction.center) - distance(b.interaction.center))
     const district = entries[0]
     if (district) return { id: 'entry', district: district.id, label: `Enter ${district.name}` }
+    if (distance(campus.spawn.mentor) <= 2.9) return { id: 'talk', station: 'mentor', label: 'Talk to Mentor' }
     if (distance(campus.spawn.guide) <= 2.7) return { id: 'talk', station: 'guide', label: 'Talk to Hikari' }
   } else {
     if (distance(roomExit) <= 2) return { id: 'exit', label: 'Return to campus' }

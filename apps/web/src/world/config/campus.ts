@@ -21,7 +21,7 @@ function bridgeEnd({ center: [x, y, z], length }: Bridge, side: -1 | 1, runout =
 export const campus: CampusConfig = {
   dimensions: { width: 120, depth: 120 },
   groundY: 0,
-  spawn: { position: spawn, rotationY: Math.PI, assetId: 'humanoid_rig', guide: [5.5, 0, 39] },
+  spawn: { position: spawn, rotationY: Math.PI, assetId: 'humanoid_rig', guide: [5.5, 0, 39], mentor: [-3.6, 0.12, 7.2] },
   gate: {
     position: gate, opening: 6.2, height: 7, assetId: 'spawn_gate',
     courtyard: { id: 'arrival-court', position: [0, 0, 44], width: 17, depth: 19 },
