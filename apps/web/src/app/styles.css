@@ -72,7 +72,17 @@
 .activity-dialog label { display: block; margin-block: 0.7rem; }
 .activity-dialog textarea { display: block; width: 100%; margin-top: 0.3rem; padding: 0.5rem; font: inherit; }
 .activity-dialog pre { white-space: pre-wrap; }
-.learning-dialog { width: min(76rem, calc(100% - 1rem)); }
+.learning-dialog { width: min(96vw, 94rem); max-height: 94dvh; box-sizing: border-box; }
+.activity-dialog-fullscreen {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+  border: none;
+  box-sizing: border-box;
+}
 .learning-layout { display: grid; grid-template-columns: minmax(11rem, 1fr) minmax(0, 2fr) minmax(12rem, 1fr); gap: 1rem; }
 .learning-layout > section { min-width: 0; padding: 0 0.75rem; border-left: 1px solid #685c48; }
 .learning-layout fieldset { margin-bottom: 0.75rem; border: 1px solid #685c48; }
@@ -210,7 +220,7 @@ button:hover, select:hover { border-color: var(--accent); }
 .campus-tools {
   position: absolute;
   right: 0.7rem;
-  bottom: 3.6rem;
+  top: 4.75rem;
   z-index: 2;
   display: flex;
   align-items: center;
@@ -298,7 +308,7 @@ button:hover, select:hover { border-color: var(--accent); }
 
 
 /* Integrated Educational Platform Panels (scoped .edu-* classes) */
-.edu-panel { display: grid; gap: 0.85rem; margin-block: 0.75rem; }
+.edu-panel { display: grid; gap: 0.85rem; margin-block: 0.75rem; min-width: 0; }
 .edu-card {
   background: #172724;
   border: 1px solid var(--line);
@@ -308,6 +318,43 @@ button:hover, select:hover { border-color: var(--accent); }
   gap: 0.6rem;
 }
 .edu-card h3, .edu-card h4, .edu-card h5 { margin: 0; color: var(--accent); }
+.edu-md { display: grid; gap: 0.5rem; font-size: 0.9rem; line-height: 1.5; }
+.edu-md h3, .edu-md h4, .edu-md h5 { margin: 0.25rem 0 0.1rem; color: var(--accent); }
+.edu-md h3 { font-size: 1.08rem; }
+.edu-md h4 { font-size: 0.96rem; }
+.edu-md p { margin: 0; }
+.edu-md ul, .edu-md ol { margin: 0.15rem 0; padding-left: 1.25rem; display: grid; gap: 0.3rem; }
+.edu-md blockquote { margin: 0.2rem 0; padding-left: 0.7rem; border-left: 2px solid var(--accent); color: var(--text-muted); }
+.edu-inline-code {
+  padding: 0.08rem 0.34rem;
+  border-radius: 0.22rem;
+  background: #101c1b;
+  border: 1px solid #35504a;
+  font-family: Consolas, monospace;
+  font-size: 0.84em;
+  color: #f3e0b5;
+}
+.edu-workspace-fullpage {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  width: 100vw;
+  height: 100dvh;
+  background: #162220;
+  padding: 1rem 1.4rem;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  overflow: auto;
+  box-sizing: border-box;
+}
+.edu-workspace-fullpage .edu-workspace-grid {
+  min-height: 0;
+  align-items: stretch;
+}
+.edu-workspace-fullpage .edu-scroll-box {
+  max-height: calc(100dvh - 22rem);
+}
 .edu-notice { border-color: var(--accent); background: #1e312d; }
 .edu-alert {
   background: #3d2220;
@@ -401,7 +448,7 @@ button:hover, select:hover { border-color: var(--accent); }
 }
 .edu-file-tabs { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.35rem; }
 .edu-file-tabs button { min-height: 2.1rem; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 0.3rem; }
-.edu-workspace-grid { display: grid; grid-template-columns: minmax(14rem, 1fr) minmax(0, 2fr); gap: 0.75rem; }
+.edu-workspace-grid { display: grid; grid-template-columns: minmax(16rem, 0.8fr) minmax(0, 2.2fr); gap: 0.75rem; align-items: stretch; }
 .edu-scroll-box { max-height: 20rem; overflow: auto; font-size: 0.88rem; }
 .edu-avatar { border-radius: 50%; overflow: hidden; border: 2px solid var(--accent); flex: 0 0 auto; }
 .edu-avatar-sm { width: 2.25rem; height: 2.25rem; }
@@ -453,7 +500,7 @@ button:hover, select:hover { border-color: var(--accent); }
 
 
 /* Game-Style Labs Journey (.lab-* scoped classes) */
-.lab-entrance { display: grid; gap: 1rem; }
+.lab-entrance { display: grid; gap: 1rem; min-width: 0; width: 100%; }
 .lab-entrance-hero {
   display: flex;
   flex-wrap: wrap;
@@ -461,30 +508,92 @@ button:hover, select:hover { border-color: var(--accent); }
   align-items: center;
   gap: 0.9rem;
   padding: 1rem;
+  min-width: 0;
   background: linear-gradient(135deg, #162623, #1e322e);
   border: 1px solid var(--line);
   border-radius: 0.45rem;
 }
 .lab-entrance-hero h3 { margin: 0.15rem 0 0.35rem; font-family: Georgia, serif; font-weight: 400; font-size: 1.35rem; }
+.lab-carousel-shell {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+.lab-carousel-nav {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  padding: 0;
+  margin: 0;
+  border-radius: 999px;
+}
 .lab-entrance-actions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
+  min-width: 0;
+  align-items: stretch;
+}
+@media (max-width: 48rem) {
+  .lab-entrance-actions {
+    grid-template-columns: 1fr;
+  }
 }
 .lab-action-card {
   display: grid;
   justify-items: start;
+  align-content: start;
   gap: 0.35rem;
   padding: 1rem;
+  margin: 0;
+  min-width: 0;
   text-align: left;
   background: #172724;
   border: 1px solid var(--line);
   border-radius: 0.45rem;
-  transition: border-color 150ms ease, transform 150ms ease;
+  transition: border-color 180ms ease, transform 180ms ease, opacity 180ms ease;
 }
 .lab-action-card:hover { transform: translateY(-2px); border-color: var(--accent); }
 .lab-action-card svg { color: var(--accent); }
 .lab-action-primary { background: #1e342f; border-color: var(--accent); }
+.lab-carousel-active {
+  transform: scale(1.02);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+.lab-carousel-side {
+  opacity: 0.78;
+  transform: scale(0.97);
+}
+.lab-carousel-side:hover { opacity: 1; }
+.lab-carousel-cta {
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.lab-carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+}
+.lab-carousel-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+}
+.lab-carousel-dot.active {
+  width: 1.4rem;
+  background: var(--accent);
+  border-color: var(--accent);
+}
 
 .lab-zone-bar {
   display: grid;

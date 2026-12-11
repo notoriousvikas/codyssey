@@ -13,6 +13,8 @@ import { RenderBoundary } from './RenderBoundary'
 import { GameplaySettings } from '../ui/hud/GameplaySettings'
 import { defaultLook, readLook, requestViewLock, saveLook, unlockView, type LookSettings } from '../world/player/lookInput'
 import { isDashboardRoute, isLandingRoute } from '../features/edu/campusRouter'
+import { ReverseClassroomInWorldBar } from '../features/edu/components/ReverseClassroomInWorldBar'
+import { BoardEditorModal } from '../world/scene/classroom/BoardEditorModal'
 
 const WorldViewport = lazy(() => import('../world/scene/WorldViewport'))
 const StudentDashboard = lazy(() => import('../features/edu/components/StudentDashboard'))
@@ -41,6 +43,8 @@ function Viewport({ onRetry }: { onRetry: () => void }) {
   const [look, setLook] = useState(readLook)
   const [lock, setLock] = useState(false)
   const [panel, setPanel] = useState<'map' | 'settings' | null>(null)
+  const boardEditorOpen = useCampusStore((s) => s.boardEditorOpen)
+  const setBoardEditorOpen = useCampusStore((s) => s.setBoardEditorOpen)
   function changeLook(settings: LookSettings) { setLook(settings); saveLook(settings) }
   function closePanel() { setPanel(null); focus.current?.focus() }
   function resume() {
@@ -57,6 +61,10 @@ function Viewport({ onRetry }: { onRetry: () => void }) {
       (event.target instanceof HTMLElement && event.target.closest('select, input, textarea, dialog, [contenteditable]'))) return
     const key = event.key.toLowerCase()
     if (key === 'escape' && panel) { closePanel(); return }
+    if (boardEditorOpen) {
+      if (key === 'escape') setBoardEditorOpen(false)
+      return
+    }
     if (key === 'm') { unlockView(); setPanel(panel === 'map' ? null : 'map'); return }
     if (panel || !walk) return
     if (key === 'v') changeLook({ ...look, third: !look.third })
@@ -80,8 +88,8 @@ function Viewport({ onRetry }: { onRetry: () => void }) {
     >
       <Suspense>
         <WorldViewport target={target} settings={settings} onReady={onReady} onContextLost={onContextLost}
-          walk={status === 'lost' ? null : walk} scene={scene} paused={loading || !!activity || !!panel}
-          reducedMotion={reducedMotion} onPosition={game.onPosition} view={{
+          walk={status === 'lost' ? null : walk} scene={scene} paused={loading || !!activity || !!panel || boardEditorOpen}
+          reducedMotion={reducedMotion} onPosition={game.onPosition} seated={game.seated} view={{
             settings: look, onLock: setLock, onActivate: game.interact,
           }} />
       </Suspense>
@@ -120,9 +128,14 @@ function Viewport({ onRetry }: { onRetry: () => void }) {
                 <option value="west-bridge">West bridge approach</option><option value="east-bridge">East bridge approach</option>
                 {campus.districts.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
               </select></label>
-            </> : <>
+            </> : game.seated ? (
+              <button type="button" className="action-button" onClick={game.openSeatedActivity}>
+                {scene === 'practice' ? 'Open Lab' : scene === 'learn' ? 'Open Lesson' : scene === 'teach' ? 'Open Teaching Studio' : 'Open Arena'}
+              </button>
+            ) : <>
               <button type="button" onClick={() => game.start(roomStation)}>Go to station</button>
               <button type="button" onClick={() => game.start(roomExit)}>Go to exit</button>
+              <button type="button" onClick={() => { unlockView(); setBoardEditorOpen(true) }}>Edit Board</button>
               <button type="button" onClick={() => game.exitRoom(false)}>Exit to campus</button>
               <button type="button" onClick={() => game.exitRoom(true)}>Return to spawn</button>
             </>}
@@ -153,6 +166,21 @@ function Viewport({ onRetry }: { onRetry: () => void }) {
           skipGreeting={game.directActivity}
           onClose={game.closeActivity}
         />
+      )}
+      {boardEditorOpen && scene !== 'campus' && (
+        <BoardEditorModal
+          room={scene}
+          onClose={() => {
+            setBoardEditorOpen(false)
+            focus.current?.focus()
+          }}
+        />
+      )}
+      {walk && status === 'ready' && !loading && !activity && !panel && !boardEditorOpen && scene === 'teach' && (
+        <ReverseClassroomInWorldBar onOpenFullStudio={() => {
+          unlockView()
+          game.openStationActivity()
+        }} />
       )}
       {status === 'loading' && <p className="viewport-message" role="status">Loading 3D view…</p>}
       {status === 'lost' && <ViewportError message="The browser lost the 3D view." onRetry={onRetry} />}

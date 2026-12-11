@@ -16,6 +16,7 @@ import {
   VolumeX,
 } from 'lucide-react'
 import { reverseClassroomService } from '../services/reverseClassroomService'
+import { useCampusStore } from '../../../state/useCampusStore'
 import { navigateCampusUrl, parseCampusRoute } from '../campusRouter'
 import { StudentAvatar } from './StudentAvatar'
 import type {
@@ -161,6 +162,14 @@ export default function ReverseClassroomPanel() {
     },
     [muted, stopSpeaking],
   )
+
+  useEffect(() => {
+    const history = activeSession?.conversation_history ?? []
+    const lastStudent = [...history].reverse().find((m) => m.role === 'student')
+    if (lastStudent?.content) {
+      useCampusStore.getState().setSoraSpeech(lastStudent.content, voicePhase === 'speaking')
+    }
+  }, [activeSession?.conversation_history, voicePhase])
 
   const loadHub = useCallback(async () => {
     setLoading(true)

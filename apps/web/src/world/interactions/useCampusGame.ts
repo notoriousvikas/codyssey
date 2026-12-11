@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import { campus } from '../config/campus'
 import type { DistrictId, Point3 } from '../config/types'
-import { nearbyAction, roomSpawn, roomStation, type Action, type ObjectiveId, type SceneId, type StationId } from './districtScenes'
+import { nearbyAction, rooms, roomSpawn, roomStation, type Action, type ObjectiveId, type SceneId, type StationId } from './districtScenes'
+import { unlockView } from '../player/lookInput'
 import { useCampusStore } from '../../state/useCampusStore'
 import { navigateCampusUrl, parseCampusRoute, stationBasePath } from '../../features/edu/campusRouter'
 
@@ -69,6 +70,7 @@ export function useCampusGame(focus: RefObject<HTMLDivElement | null>) {
   const [directActivity, setDirectActivity] = useState<boolean>(Boolean(initialRoute.current.activity))
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [seated, setSeated] = useState<{ seat: Point3; stand: Point3 } | null>(null)
   const [progress, setProgress] = useState(readQuest)
   const transition = useRef(false)
   const position = useRef<Point3>(initialStart)
@@ -113,6 +115,7 @@ export function useCampusGame(focus: RefObject<HTMLDivElement | null>) {
   }, [])
 
   function start(point: Point3) {
+    setSeated(null)
     position.current = point
     setAction(undefined)
     setWalk({ start: point, attempt: ++serial.current, arrival: false })
@@ -121,15 +124,17 @@ export function useCampusGame(focus: RefObject<HTMLDivElement | null>) {
   }
 
   const onPosition = useCallback((point: Point3, targeted = true) => {
+    if (seated) return
     position.current = point
     useCampusStore.setState({ mapPlayer: { position: point, scene } })
     writeSavedState({ scene, position: point, exterior: exterior.current })
     const next = targeted ? nearbyAction(scene, point) : undefined
     setAction((current) => current?.label === next?.label ? current : next)
     if (scene === 'campus' && Math.hypot(point[0], point[2]) <= campus.plaza.radius) record('plaza')
-  }, [scene, record])
+  }, [scene, record, seated])
 
   async function enter(district: DistrictId) {
+    setSeated(null)
     transition.current = true
     setLoading(true)
     setError('')
@@ -153,6 +158,7 @@ export function useCampusGame(focus: RefObject<HTMLDivElement | null>) {
   }
 
   const exitRoom = useCallback((toSpawn = false) => {
+    setSeated(null)
     const returnPos = toSpawn ? campus.spawn.position : (exterior.current || campus.spawn.position)
     setScene('campus')
     setActivity(undefined)
@@ -166,17 +172,54 @@ export function useCampusGame(focus: RefObject<HTMLDivElement | null>) {
   }, [focus])
 
   function interact() {
-    if (!action || transition.current || activity) return
+    if (transition.current || activity) return
+    if (seated) {
+      const standPos = seated.stand
+      setSeated(null)
+      start(standPos)
+      return
+    }
+    if (!action) return
+    if (action.id === 'sit') {
+      unlockView()
+      setSeated({ seat: action.seat, stand: position.current })
+      setAction({ id: 'sit', seat: action.seat, label: 'Stand up' })
+      focus.current?.focus()
+      return
+    }
     if (action.id === 'entry') void enter(action.district)
     if (action.id === 'exit') {
       exitRoom(false)
     }
     if (action.id === 'talk') {
+      if (action.station === 'student' && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        const text = useCampusStore.getState().soraSpeech.text
+        useCampusStore.getState().setSoraSpeech(text, true)
+        window.speechSynthesis.cancel()
+        const utterance = new SpeechSynthesisUtterance(text)
+        utterance.onend = () => useCampusStore.getState().setSoraSpeech(text, false)
+        utterance.onerror = () => useCampusStore.getState().setSoraSpeech(text, false)
+        window.speechSynthesis.speak(utterance)
+      }
       setDirectActivity(false)
       setActivity(action.station)
       navigateCampusUrl(stationBasePath(action.station))
       if (action.station === 'guide' || action.station === 'teacher' || action.station === 'student') record(action.station)
     }
+  }
+
+  function openStationActivity() {
+    if (scene === 'campus' || activity) return
+    const station = rooms[scene].station
+    setDirectActivity(true)
+    setActivity(station)
+    navigateCampusUrl(stationBasePath(station))
+    if (station === 'teacher' || station === 'student') record(station)
+  }
+
+  function openSeatedActivity() {
+    if (!seated) return
+    openStationActivity()
   }
 
   function closeActivity() {
@@ -186,8 +229,8 @@ export function useCampusGame(focus: RefObject<HTMLDivElement | null>) {
     focus.current?.focus()
   }
 
-  return { walk, scene, action, activity, directActivity, loading, error, progress,
-    start, onPosition, interact, exitRoom, closeActivity, inspect: () => {
+  return { walk, scene, action, activity, directActivity, loading, error, progress, seated: seated?.seat ?? null,
+    start, onPosition, interact, exitRoom, openSeatedActivity, openStationActivity, closeActivity, inspect: () => {
       setWalk(null)
       useCampusStore.setState({ mapPlayer: null })
     } }
