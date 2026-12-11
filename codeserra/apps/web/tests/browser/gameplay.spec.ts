@@ -1,0 +1,43 @@
+import { expect, test } from '@playwright/test'
+
+test('uses eye level, captures and releases the mouse, then preserves perspective after the map', async ({ page }, info) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/')
+  const view = page.locator('[data-perspective="first"]')
+  const canvas = view.locator('canvas')
+  await expect(canvas).toHaveAttribute('data-player', /,/)
+  await page.screenshot({ path: info.outputPath('stage-65-torii.png') })
+  await page.getByRole('button', { name: 'Resume mouse look' }).click()
+  await expect(canvas).toHaveAttribute('data-pointer-locked', 'true')
+  const initial = await canvas.getAttribute('data-look')
+  await page.mouse.move(820, 360)
+  await page.mouse.move(1010, 200)
+  await expect.poll(() => canvas.getAttribute('data-look')).not.toBe(initial)
+  await page.keyboard.press('m')
+  await expect(page.getByRole('heading', { name: 'Campus map' })).toBeVisible()
+  await expect(canvas).toHaveAttribute('data-pointer-locked', 'false')
+  await page.getByRole('button', { name: 'Return to exploration' }).click()
+  await expect(view).toBeVisible()
+  await page.keyboard.press('v')
+  await expect(page.locator('[data-perspective="third"]')).toBeVisible()
+  await page.screenshot({ path: info.outputPath('stage-65-shoulder.png') })
+})
+
+test('turns the eye camera from an independent touch drag', async ({ browser }, info) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' })
+  try {
+    const page = await context.newPage()
+    await page.goto('/')
+    const canvas = page.locator('[data-perspective="first"] canvas')
+    await expect(canvas).toHaveAttribute('data-look', /,/)
+    const initial = await canvas.getAttribute('data-look')
+    const box = await canvas.boundingBox()
+    const touch = await context.newCDPSession(page)
+    const x = Math.round(box!.x + box!.width * 0.75), y = Math.round(box!.y + box!.height * 0.44)
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + 33, y: y + 48 }] })
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    await expect.poll(() => canvas.getAttribute('data-look')).not.toBe(initial)
+    await page.screenshot({ path: info.outputPath('stage-65-touch.png') })
+  } finally { await context.close() }
+})

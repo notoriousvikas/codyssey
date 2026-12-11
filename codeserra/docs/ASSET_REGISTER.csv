@@ -1,0 +1,26 @@
+asset_id,category,local_path,source_url,author,license,license_evidence,redistribution_allowed,attribution,sha256,bounds,scale,orientation,animation_clips,status,notes
+spawn_gate,landmark,,https://poly.pizza/m/7SyXZ62xR5,Quaternius,CC0,https://poly.pizza/m/7SyXZ62xR5,yes (published CC0),optional,,,,,,candidate,"Quaternius Torii Gate. Listed as FBX/glTF. Check opening width and height, pivot and silhouette against the spawn view. Use a labeled greybox if it fails."
+knowledge_temple,landmark,,,,,,,,,,,,,missing,Author a layered pagoda-inspired exterior with a clear south-facing arrival and gold emblem. Greybox first.
+innovation_workshop,landmark,,,,,,,,,,,,,missing,Author a broad timber workshop with a teal terminal at the arrival. Greybox first.
+mentor_dojo,landmark,,,,,,,,,,,,,missing,Author a low timber hall with a framed Zen garden and purple entrance marker. Give it a clear sightline from the plaza. Greybox first.
+battle_arena,landmark,,,,,,,,,,,,,missing,"Author an open low-profile circular or octagonal arena with visible approach, banners and scoreboard. Greybox first."
+knowledge_core,landmark,,,,,,,,,,,,,missing,Build an original faceted crystal and pedestal. Use a simple static marker in blockout and defer state-driven lighting.
+plaza_surface,environment,,,,,,,,,,,,,missing,Build a procedural sandstone plaza with clear circulation around the Core.
+terrain,environment,,,,,,,,,,,,,missing,Build procedural terrain and riverbanks. Keep bank detail clear of the primary paths.
+river_surface,environment,,,,,,,,,,,,,missing,Build a procedural river surface. Keep water rendering and the movement boundary separate.
+river_bridge,infrastructure,,,,,,,,,,,,,missing,"Author one modular walkable bridge for both crossings. Verify slope, deck clearance and simplified collider."
+stone_path,infrastructure,,,,,,,,,,,,,missing,Build a continuous Stone Path module or procedural path. Avoid collision seams and keep props outside walking width.
+mountain_silhouettes,environment,,,,,,,,,,,,,missing,Author low-detail skyline meshes outside the playable boundary.
+nature_kit,environment_pack,,https://kenney.nl/assets/nature-kit,Kenney,CC0,https://kenney.nl/assets/nature-kit,yes (published CC0),optional,,,,,,candidate,Kenney Nature Kit. Shortlist rocks and supporting foliage for banks and gardens. Select and audit individual files before import.
+sakura_tree,vegetation,,,,,,,,,,,,,missing,Select or author one consistent Sakura silhouette. Check canopy occlusion and match foliage material to the approved nature set.
+bamboo,vegetation,,,,,,,,,,,,,missing,Select or author a sparse bamboo module for borders and the dojo garden. Keep walking and camera sightlines clear.
+path_lantern,prop,,,,,,,,,,,,,missing,Author a reusable stone or timber lantern silhouette with a natural base material. Defer progression lighting.
+wayfinding_sign,prop,,,,,,,,,,,,,missing,Author sign geometry for plaza and district entries. Pair it with readable accessible UI labels.
+arena_banner,prop,,,,,,,,,,,,,missing,Author a reusable banner with an amber arena variant. Motion can be deferred.
+campus_bench,prop,,,,,,,,,,,,,missing,Author or source a simple timber bench for optional seating outside travel lanes.
+workshop_terminal,prop,,,,,,,,,,,,,missing,Author a compact teal terminal as an entrance cue. Keep instructions available in accessible UI.
+humanoid_rig,character_pack,,https://quaternius.com/packs/ultimatemodularcharacters.html,Quaternius,CC0,https://quaternius.com/packs/ultimatemodularcharacters.html,yes (published CC0),optional,,,,,,candidate,"Ultimate Modular Men Pack. Publisher lists FBX, OBJ and Blend. Try one rig for player, guide and AI student variants. Check proportions and export a verified rigged GLB."
+humanoid_locomotion,animation_pack,,https://quaternius.itch.io/universal-animation-library,Quaternius,CC0,https://quaternius.itch.io/universal-animation-library,yes (published CC0),optional,,,,,,candidate,Universal Animation Library Standard is a fallback if usable idle and walk are absent from the chosen rig. Verify exact in-place clips and skeleton retargeting in the exported GLB.
+afternoon_hdri,lighting,,https://polyhaven.com/a/lonely_road_afternoon,Dimitrios Savva (photography) and Jarod Guest (processing),CC0,https://polyhaven.com/license,yes (published CC0),optional,,,,,,candidate,Lonely Road Afternoon. Optional low-resolution environment-lighting reference after profiling. Start with directional light and ambient fill.
+prototype_avatar,character,apps/web/src/world/player/Avatar.tsx,,Project-authored,,,,,,,,,,original_prototype,Original procedural avatar with programmatic gait. No external model or animation clips.
+prototype_district_rooms,environment,apps/web/src/world/scene/DistrictRoom.tsx,,Project-authored,,,,,,,,,,original_prototype,Original modular rooms and open-air arena. No external models or textures.
