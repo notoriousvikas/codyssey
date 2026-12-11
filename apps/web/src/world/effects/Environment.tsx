@@ -42,23 +42,25 @@ export function Environment({ settings, outdoor = true, sceneKey }: {
             }`} />
       </mesh>}
       {settings.environmentalEffects && <fog attach="fog" args={[background, extent * 1.8, extent * 2.7]} />}
-      <ambientLight intensity={outdoor ? 0.82 : 1.1} />
-      <directionalLight
-        ref={light}
-        color="#fff1dc"
-        intensity={1.65}
-        position={[-45, 80, 35]}
-        castShadow={settings.shadowResolution > 0}
-        shadow-mapSize-width={settings.shadowResolution || 512}
-        shadow-mapSize-height={settings.shadowResolution || 512}
-        shadow-camera-left={-shadowRadius}
-        shadow-camera-right={shadowRadius}
-        shadow-camera-top={shadowRadius}
-        shadow-camera-bottom={-shadowRadius}
-        shadow-camera-far={240}
-        shadow-bias={-0.00012}
-        shadow-normalBias={0.12}
-      />
+      {sceneKey === 'campus' && <>
+        <ambientLight intensity={outdoor ? 0.82 : 1.1} />
+        <directionalLight
+          ref={light}
+          color="#fff1dc"
+          intensity={1.65}
+          position={[-45, 80, 35]}
+          castShadow={settings.shadowResolution > 0}
+          shadow-mapSize-width={settings.shadowResolution || 512}
+          shadow-mapSize-height={settings.shadowResolution || 512}
+          shadow-camera-left={-shadowRadius}
+          shadow-camera-right={shadowRadius}
+          shadow-camera-top={shadowRadius}
+          shadow-camera-bottom={-shadowRadius}
+          shadow-camera-far={240}
+          shadow-bias={-0.00012}
+          shadow-normalBias={0.12}
+        />
+      </>}
     </>
   )
 }

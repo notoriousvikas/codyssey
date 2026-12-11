@@ -3,7 +3,7 @@ import { campus } from '../../src/world/config/campus'
 import { initialMotion, playerConfig, relativeDirection, stepMotion } from '../../src/world/player/gameplayPhysics'
 import { turn } from '../../src/world/player/lookInput'
 import { walkableHeight } from '../../src/world/player/traversal'
-import { roomHeight } from '../../src/world/interactions/districtScenes'
+import { roomHeight, nearbyAction } from '../../src/world/interactions/districtScenes'
 
 const openSky = () => Infinity
 const zero = { x: 0, z: 0, sprint: false, crouch: false, jump: false }
@@ -68,4 +68,20 @@ it('climbs ordinary interior steps without jumping and follows both bridge decks
     expect(body.grounded).toBe(true)
   }
   expect(walkableHeight(0, campus.river.centerZ)).toBeUndefined()
+})
+
+it('offers Sit at desk near an unoccupied desk seat in rooms', () => {
+  expect(nearbyAction('learn', [-3.0, 0.08, 0.42])).toEqual({
+    id: 'sit',
+    seat: [-4.15, 0.08, 0.42],
+    label: 'Sit at desk',
+  })
+  // Central spawn aisle is not near a desk
+  expect(nearbyAction('learn', [0, 0.08, 8.2])).toBeUndefined()
+  // Occupied student seat [-6.25, 0.08, -2.58] is skipped in favor of adjacent open seat
+  expect(nearbyAction('learn', [-6.25, 0.08, -1.7])).toEqual({
+    id: 'sit',
+    seat: [-5.2, 0.08, -2.58],
+    label: 'Sit at desk',
+  })
 })

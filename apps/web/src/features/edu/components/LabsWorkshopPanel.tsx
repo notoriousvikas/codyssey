@@ -3,13 +3,18 @@ import {
   ArrowLeft,
   ArrowRight,
   Award,
+  Bug,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Compass,
   Database,
   FileCode2,
   Flame,
   FolderGit2,
   Map as MapIcon,
+  Maximize2,
+  Minimize2,
   Play,
   RotateCcw,
   Save,
@@ -23,6 +28,8 @@ import { arenaService } from '../services/arenaService'
 import { devlabsService } from '../services/devlabsService'
 import { navigateCampusUrl, parseCampusRoute } from '../campusRouter'
 import MonacoCodeEditor, { inferMonacoLanguage } from './MonacoCodeEditor'
+import { InlineMarkdown, MarkdownText } from './MarkdownText'
+import DebuggingDuelsPanel from './DebuggingDuelsPanel'
 import { LAB_ZONES, type LabNode, type LabView, type LabZoneId } from './LabsJourneyTypes'
 import type { ProblemDetail, ProblemListItem, RunCodeResponse, SubmissionRecord, SupportedLanguage } from '../types/api'
 import type {
@@ -49,6 +56,9 @@ export default function LabsWorkshopPanel() {
   const restoredFromUrl = useRef(false)
 
   const [view, setView] = useState<LabView>(initialRoute.current.labView ?? 'entrance')
+  const [showDebugging, setShowDebugging] = useState(false)
+  const [carouselIndex, setCarouselIndex] = useState(1) // 0: Explore Labs, 1: Continue Journey, 2: My Progress
+  const [editorFullPage, setEditorFullPage] = useState(true)
   const [activeZone, setActiveZone] = useState<LabZoneId>(initialRoute.current.labZone ?? 'backend')
   const [selectedNode, setSelectedNode] = useState<LabNode | null>(null)
   const [activeNode, setActiveNode] = useState<LabNode | null>(null)
@@ -538,6 +548,10 @@ export default function LabsWorkshopPanel() {
     return <p className="edu-muted" role="status">Entering Labs District…</p>
   }
 
+  if (showDebugging) {
+    return <DebuggingDuelsPanel onBack={() => setShowDebugging(false)} />
+  }
+
   return (
     <div className="edu-panel">
       {loadError && <p className="edu-alert" role="alert">{loadError}</p>}
@@ -554,44 +568,100 @@ export default function LabsWorkshopPanel() {
               </p>
             </div>
             {dashboard && (
-              <div className="edu-stat">
-                <span className="edu-muted"><Sparkles size={13} /> Level {dashboard.level}</span>
-                <strong>{dashboard.xp} XP · {completedCount}/{allNodes.length} Labs</strong>
+              <div className="edu-row" style={{ gap: '0.75rem', alignItems: 'center' }}>
+                <button type="button" onClick={() => setShowDebugging(true)}>
+                  <Bug size={14} /> AI Debugging
+                </button>
+                <div className="edu-stat">
+                  <span className="edu-muted"><Sparkles size={13} /> Level {dashboard.level}</span>
+                  <strong>{dashboard.xp} XP · {completedCount}/{allNodes.length} Labs</strong>
+                </div>
               </div>
             )}
           </div>
 
-          <div className="lab-entrance-actions">
-            <button type="button" className="lab-action-card" onClick={() => goToLabView('map')}>
-              <MapIcon size={22} />
-              <strong>Explore Labs</strong>
-              <span className="edu-muted edu-small">
-                Open the 5-zone world map and pick any track or lab node.
-              </span>
+          <div className="lab-carousel-shell">
+            <button
+              type="button"
+              className="lab-carousel-nav"
+              aria-label="Previous journey card"
+              onClick={() => setCarouselIndex((i) => (i + 2) % 3)}
+            >
+              <ChevronLeft size={18} />
             </button>
+
+            <div className="lab-entrance-actions">
+              {[
+                {
+                  key: 'map',
+                  icon: <MapIcon size={22} />,
+                  title: 'Explore Labs',
+                  desc: 'Open the 5-zone world map and pick any track or lab node.',
+                  onSelect: () => goToLabView('map'),
+                },
+                {
+                  key: 'continue',
+                  icon: <Compass size={22} />,
+                  title: 'Continue Journey',
+                  desc: nextRecommendedNode ? `Resume: ${nextRecommendedNode.title}` : 'Start your next available lab',
+                  onSelect: () => {
+                    if (nextRecommendedNode) void enterLabNode(nextRecommendedNode)
+                    else goToLabView('map')
+                  },
+                },
+                {
+                  key: 'progress',
+                  icon: <Trophy size={22} />,
+                  title: 'My Progress',
+                  desc: 'View XP, unlocked achievements, skills, and recent submissions.',
+                  onSelect: () => goToLabView('progress'),
+                },
+              ].map((card, idx) => {
+                const slot = (idx - carouselIndex + 3) % 3
+                const order = slot === 0 ? 1 : slot === 1 ? 2 : 0
+                const isActive = idx === carouselIndex
+                return (
+                  <button
+                    key={card.key}
+                    type="button"
+                    style={{ order }}
+                    className={`lab-action-card ${isActive ? 'lab-action-primary lab-carousel-active' : 'lab-carousel-side'}`}
+                    onClick={() => {
+                      if (isActive) card.onSelect()
+                      else setCarouselIndex(idx)
+                    }}
+                  >
+                    {card.icon}
+                    <strong>{card.title}</strong>
+                    <span className="edu-muted edu-small">{card.desc}</span>
+                    <span className="lab-carousel-cta">{isActive ? 'Open →' : 'Focus'}</span>
+                  </button>
+                )
+              })}
+            </div>
 
             <button
               type="button"
-              className="lab-action-card lab-action-primary"
-              onClick={() => {
-                if (nextRecommendedNode) void enterLabNode(nextRecommendedNode)
-                else goToLabView('map')
-              }}
+              className="lab-carousel-nav"
+              aria-label="Next journey card"
+              onClick={() => setCarouselIndex((i) => (i + 1) % 3)}
             >
-              <Compass size={22} />
-              <strong>Continue Journey</strong>
-              <span className="edu-muted edu-small">
-                {nextRecommendedNode ? `Resume: ${nextRecommendedNode.title}` : 'Start your next available lab'}
-              </span>
+              <ChevronRight size={18} />
             </button>
+          </div>
 
-            <button type="button" className="lab-action-card" onClick={() => goToLabView('progress')}>
-              <Trophy size={22} />
-              <strong>My Progress</strong>
-              <span className="edu-muted edu-small">
-                View XP, unlocked achievements, skills, and recent submissions.
-              </span>
-            </button>
+          <div className="lab-carousel-dots" role="tablist" aria-label="Journey cards">
+            {['Explore Labs', 'Continue Journey', 'My Progress'].map((label, idx) => (
+              <button
+                key={label}
+                type="button"
+                role="tab"
+                aria-selected={carouselIndex === idx}
+                aria-label={label}
+                className={`lab-carousel-dot ${carouselIndex === idx ? 'active' : ''}`}
+                onClick={() => setCarouselIndex(idx)}
+              />
+            ))}
           </div>
         </div>
       )}
@@ -802,7 +872,7 @@ export default function LabsWorkshopPanel() {
 
           {/* DevLabs Multi-File Workspace */}
           {ws && (
-            <>
+            <div className={editorFullPage ? 'edu-workspace-fullpage' : 'edu-panel'}>
               <div className="edu-row-between">
                 <div>
                   <h3>{ws.title}</h3>
@@ -811,6 +881,10 @@ export default function LabsWorkshopPanel() {
                   </span>
                 </div>
                 <div className="edu-row">
+                  <button type="button" onClick={() => setEditorFullPage((f) => !f)}>
+                    {editorFullPage ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+                    {editorFullPage ? ' Exit Full Page' : ' Full Page'}
+                  </button>
                   <button type="button" onClick={() => void handleSaveNow()}><Save size={14} /> Save</button>
                   <button type="button" onClick={() => void handleReset()}><RotateCcw size={14} /> Reset</button>
                   <button type="button" onClick={() => void handleRun('run')} disabled={running}>
@@ -834,16 +908,19 @@ export default function LabsWorkshopPanel() {
                   </div>
                   {guideTab === 'statement' && (
                     <div className="edu-scroll-box">
-                      <p>{ws.statement || ws.overview || ws.summary}</p>
+                      <MarkdownText text={ws.statement || ws.overview || ws.summary || ''} />
                       {ws.requirements && ws.requirements.length > 0 && (
-                        <ul>{ws.requirements.map((r, i) => <li key={i}>{r}</li>)}</ul>
+                        <>
+                          <h5>Requirements</h5>
+                          <ul>{ws.requirements.map((r, i) => <li key={i}><InlineMarkdown text={r} /></li>)}</ul>
+                        </>
                       )}
                       {ws.milestones && ws.milestones.length > 0 && (
                         <div>
                           <h5>Milestones</h5>
                           {ws.milestones.map((m) => (
                             <div key={m.id} className="edu-small" style={{ marginBottom: '0.4rem' }}>
-                              <strong>{m.title}</strong> ({m.status}) — {m.description}
+                              <strong>{m.title}</strong> ({m.status}) — <InlineMarkdown text={m.description} />
                             </div>
                           ))}
                         </div>
@@ -852,12 +929,12 @@ export default function LabsWorkshopPanel() {
                   )}
                   {guideTab === 'hints' && (
                     <div className="edu-scroll-box">
-                      {ws.hints && ws.hints.length > 0 ? <ul>{ws.hints.map((h, i) => <li key={i}>{h}</li>)}</ul> : <p className="edu-muted">No hints configured.</p>}
+                      {ws.hints && ws.hints.length > 0 ? <ul>{ws.hints.map((h, i) => <li key={i}><InlineMarkdown text={h} /></li>)}</ul> : <p className="edu-muted">No hints configured.</p>}
                     </div>
                   )}
                   {guideTab === 'solution' && (
                     <div className="edu-scroll-box">
-                      <p>{ws.explanation || 'Solution unlocked.'}</p>
+                      <MarkdownText text={ws.explanation || 'Solution unlocked.'} />
                       {ws.solution_files && Object.entries(ws.solution_files).map(([name, src]) => (
                         <div key={name}><strong>{name}</strong><pre className="edu-pre">{src}</pre></div>
                       ))}
@@ -877,7 +954,7 @@ export default function LabsWorkshopPanel() {
                     value={files[activeFile] ?? ''}
                     language={inferMonacoLanguage(activeFile, ws.language)}
                     onChange={handleCodeChange}
-                    height="20rem"
+                    height={editorFullPage ? 'calc(100dvh - 19rem)' : '20rem'}
                   />
                 </div>
               </div>
@@ -940,7 +1017,7 @@ export default function LabsWorkshopPanel() {
                   </div>
                 )}
               </div>
-            </>
+            </div>
           )}
 
           {/* MongoDB Database Lab Workspace */}

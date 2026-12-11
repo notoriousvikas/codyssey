@@ -53,9 +53,10 @@ interface WorldViewportProps extends LifecycleProps {
   reducedMotion: boolean
   onPosition: (position: Point3, targeted?: boolean) => void
   view: GameplayView
+  seated?: Point3 | null
 }
 
-export default function WorldViewport({ target, settings, onReady, onContextLost, walk, scene, paused, reducedMotion, onPosition, view }: WorldViewportProps) {
+export default function WorldViewport({ target, settings, onReady, onContextLost, walk, scene, paused, reducedMotion, onPosition, view, seated = null }: WorldViewportProps) {
   const mentorSpeaking = useCampusStore((s) => s.mentorSpeaking)
   const playerPosRef = useRef<Point3>(walk?.start ?? campus.spawn.position)
   const handlePosition = useCallback((pos: Point3, targeted?: boolean) => {
@@ -75,14 +76,14 @@ export default function WorldViewport({ target, settings, onReady, onContextLost
       {walk
         ? <WalkingPlayer key={walk.attempt} start={scene === 'campus' ? validWalkStart(walk.start) : walk.start}
           heightAt={scene === 'campus' ? undefined : roomHeight} arrival={walk.arrival} paused={paused}
-          reducedMotion={reducedMotion} onPosition={handlePosition} scene={scene} view={view} />
+          reducedMotion={reducedMotion} onPosition={handlePosition} scene={scene} view={view} seated={seated} />
         : <CampusCamera target={target} />}
       <Environment settings={settings} outdoor={scene === 'campus' && !!walk} sceneKey={scene} />
       {scene === 'campus' ? <>
         <CampusGreybox textureQuality={settings.textureQuality} />
         <Avatar at={campus.spawn.guide} yaw={-0.55} color="#ca985e" />
         <MentorNpc at={campus.spawn.mentor} playerPosRef={playerPosRef} reduced={reducedMotion} />
-      </> : <Suspense><DistrictRoom id={scene} /></Suspense>}
+      </> : <Suspense><DistrictRoom id={scene} settings={settings} /></Suspense>}
       <RendererLifecycle onReady={onReady} onContextLost={onContextLost} />
     </Canvas>
   )

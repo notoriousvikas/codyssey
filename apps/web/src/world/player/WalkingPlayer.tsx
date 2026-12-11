@@ -27,9 +27,10 @@ export function validWalkStart(point: Point3): Point3 {
   return y === undefined ? campus.spawn.position : [x, y, z]
 }
 
-export function WalkingPlayer({ start, reducedMotion, onPosition, paused, heightAt, arrival, scene, view }: {
+export function WalkingPlayer({ start, reducedMotion, onPosition, paused, heightAt, arrival, scene, view, seated = null }: {
   start: Point3; reducedMotion: boolean; onPosition: (position: Point3, targeted?: boolean) => void
   paused: boolean; heightAt: FloorQuery | undefined; arrival: boolean; scene: SceneId; view: GameplayView
+  seated?: Point3 | null
 }) {
   const canvas = useThree((state) => state.gl.domElement)
   const player = useRef<Group>(null)
@@ -48,6 +49,7 @@ export function WalkingPlayer({ start, reducedMotion, onPosition, paused, height
   const moving = useRef(false)
   const aimed = useRef(false)
   const captured = useRef(false)
+  const wasSeated = useRef(false)
   const vectors = useMemo(() => ({
     orientation: new Euler(0, 0, 0, 'YXZ'), eye: new Vector3(), offset: new Vector3(),
     focus: new Vector3(), sight: new Vector3(), ray: new Ray(),
@@ -69,9 +71,25 @@ export function WalkingPlayer({ start, reducedMotion, onPosition, paused, height
     const state = body.current
     const sample = heightAt ?? walkableHeight
     const ceiling = heightAt && scene !== 'compete' ? roomCeiling : outdoorCeiling
+    if (seated && !wasSeated.current) {
+      wasSeated.current = true
+      angles.current.yaw = 0
+      angles.current.pitch = -0.05
+    } else if (!seated && wasSeated.current) {
+      wasSeated.current = false
+    }
     const { yaw, pitch } = angles.current
     const beforeX = state.x, beforeZ = state.z
-    if (!paused) {
+    if (seated) {
+      state.x = seated[0]
+      state.y = seated[1]
+      state.z = seated[2]
+      state.vx = 0
+      state.vz = 0
+      state.grounded = true
+      state.crouching = false
+      state.state = 'idle'
+    } else if (!paused) {
       const [localX, localZ] = walkDirection()
       const input = readMovement()
       pendingJump.current ||= input.jump
@@ -99,7 +117,7 @@ export function WalkingPlayer({ start, reducedMotion, onPosition, paused, height
       player.current.visible = view.settings.third
     }
 
-    const setEye = state.crouching ? playerConfig.crouchEye : playerConfig.eye
+    const setEye = seated ? 1.18 : state.crouching ? playerConfig.crouchEye : playerConfig.eye
     eyeHeight.current += (setEye - eyeHeight.current) * (reducedMotion ? 1 : Math.min(1, delta * 14))
     const bob = !reducedMotion && view.settings.bob && moving.current
       ? Math.sin(performance.now() * (state.state === 'sprint' ? 0.015 : 0.011)) * 0.025 : 0
@@ -137,9 +155,9 @@ export function WalkingPlayer({ start, reducedMotion, onPosition, paused, height
       if (candidate) {
         focus.set(...actionPoint(candidate))
         ray.set(eye, sight)
-        aligned = candidate.id === 'exit' || (!aimed.current && !captured.current) ||
+        aligned = candidate.id === 'exit' || candidate.id === 'sit' || (!aimed.current && !captured.current) ||
           (ray.distanceSqToPoint(focus) <= 0.98 && vectors.offset.copy(focus).sub(eye).dot(sight) >= 0)
-        if (aligned) {
+        if (aligned && candidate.id !== 'sit') {
           for (let i = 1; i < 8; i++) {
             const fraction = i / 8
             if (sample(eye.x + (focus.x - eye.x) * fraction, eye.z + (focus.z - eye.z) * fraction) === undefined) {
