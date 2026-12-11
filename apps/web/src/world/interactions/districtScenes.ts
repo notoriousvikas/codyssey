@@ -1,0 +1,76 @@
+import { campus } from '../config/campus'
+import type { DistrictId, Point3 } from '../config/types'
+
+export type SceneId = 'campus' | DistrictId
+export type StationId = 'guide' | 'teacher' | 'lab' | 'student' | 'host'
+
+const rooms = {
+  learn: { name: 'Classroom', npc: 'Sensei', station: 'teacher', role: 'Teacher', accent: '#dfb761' },
+  practice: { name: 'Labs', npc: 'Kaito', station: 'lab', role: 'Lab assistant', accent: '#59c7ca' },
+  teach: { name: 'Reverse Classroom', npc: 'Sora', station: 'student', role: 'Student', accent: '#b398d8' },
+  compete: { name: 'Coding & Debugging Arena', npc: 'Ren', station: 'host', role: 'Arena host', accent: '#eba65c' },
+} as const
+
+export const roomSpawn: Point3 = [0, 0.08, 8.2]
+export const roomExit: Point3 = [0, 0.08, 10.6]
+export const roomStation: Point3 = [0, 0.08, -4.7]
+export const roomNpc: Point3 = [1.6, 0.08, -6]
+export { rooms }
+
+export type Action =
+  | { id: 'entry'; district: DistrictId; label: string }
+  | { id: 'exit'; label: string }
+  | { id: 'talk'; station: StationId; label: string }
+
+export function actionPoint(action: Action): Point3 {
+  if (action.id === 'entry') {
+    const district = campus.districts.find(({ id }) => id === action.district)!
+    const [x, y, z] = district.entrance
+    return [x + Math.sin(district.rotationY) * 0.55, y + 1.35, z + Math.cos(district.rotationY) * 0.55]
+  }
+  const [x, y, z] = action.id === 'exit' ? roomExit : action.station === 'guide' ? campus.spawn.guide : roomNpc
+  return [x, y + 1.42, z]
+}
+
+export function nearbyAction(scene: SceneId, [x, , z]: Point3): Action | undefined {
+  const distance = ([px, , pz]: Point3) => Math.hypot(x - px, z - pz)
+  if (scene === 'campus') {
+    const entries = campus.districts
+      .filter(({ interaction }) => distance(interaction.center) <= interaction.radius)
+      .sort((a, b) => distance(a.interaction.center) - distance(b.interaction.center))
+    const district = entries[0]
+    if (district) return { id: 'entry', district: district.id, label: `Enter ${district.name}` }
+    if (distance(campus.spawn.guide) <= 2.7) return { id: 'talk', station: 'guide', label: 'Talk to Hikari' }
+  } else {
+    if (distance(roomExit) <= 2) return { id: 'exit', label: 'Return to campus' }
+    if (Math.min(distance(roomStation), distance(roomNpc)) <= 2.7) {
+      return { id: 'talk', station: rooms[scene].station, label: `Talk to ${rooms[scene].npc}` }
+    }
+  }
+}
+
+export function roomHeight(x: number, z: number): number | undefined {
+  if (Math.abs(x) > 8.6 || Math.abs(z) > 11.1) return
+  if (Math.abs(x) > 3.15 && Math.abs(x) < 7.6 && [-3, 0, 3, 6].some((row) => Math.abs(z - row) < 0.87)) return
+  if (z < -10.15 || Math.hypot(x - roomNpc[0], z - roomNpc[2]) < 0.68) return
+  if (Math.abs(x) < 5.4 && z < -7.35) {
+    if (z <= -7.7) return 0.28
+    if (Math.abs(x) < 1.8) return 0.18
+  }
+  return 0.08
+}
+
+export function roomCeiling(x: number, z: number) {
+  return Math.abs(x) < 8.5 && z < -9.9 ? 2.25 : 3.85
+}
+
+export const objectives = [
+  { id: 'guide', label: 'Meet Hikari', target: 'campus' },
+  { id: 'plaza', label: 'Visit Knowledge Plaza', target: 'campus' },
+  { id: 'learn', label: 'Enter Classroom', target: 'learn' },
+  { id: 'teacher', label: 'Talk to Sensei', target: 'learn' },
+  { id: 'practice', label: 'Visit Labs', target: 'practice' },
+  { id: 'student', label: 'Enter Reverse Classroom', target: 'teach' },
+  { id: 'compete', label: 'Visit Coding & Debugging Arena', target: 'compete' },
+] as const
+export type ObjectiveId = typeof objectives[number]['id']

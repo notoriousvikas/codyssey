@@ -17,6 +17,20 @@ Desktop.ini
 !.env.example
 !.env.sample
 
+# Node / Web
+node_modules/
+dist/
+playwright-report/
+test-results/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.db
+*.sqlite3
+
 # Logs and temporary files
 *.log
 logs/
